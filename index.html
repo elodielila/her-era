@@ -212,7 +212,7 @@ button{cursor:pointer}
 <input id="nm" autocomplete="given-name" placeholder="Sophie" maxlength="24" required>
 <label for="em">Ton email</label>
 <input id="em" type="email" autocomplete="email" placeholder="sophie@exemple.fr" required>
-<label class="ck2"><input type="checkbox" id="nl"> <span>Je veux aussi recevoir The Sunday Letter, chaque dimanche matin (facultatif)</span></label>
+<label class="ck2" hidden><input type="checkbox" id="nl"> <span>Je veux aussi recevoir The Sunday Letter, chaque dimanche matin (facultatif)</span></label>
 <p class="tiny2">Ton email sert à t'envoyer ton Coffret MY 2027 ERA et à sauvegarder ta maison et tes clés. Désinscription en un clic.</p>
 </div>
 <button class="btn go2" type="submit">Sonner à la porte</button>
@@ -333,7 +333,8 @@ button{cursor:pointer}
 .fm{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
 .fm label{font-weight:700;font-size:15px}
 .fm input:not([type=checkbox]){min-height:48px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px;background:transparent}
-.ck{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;margin-top:4px}.ck input{width:22px;height:22px;margin:0;flex:none;accent-color:#FF773D}
+.ck{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;margin-top:4px}
+[hidden]{display:none!important}.ck input{width:22px;height:22px;margin:0;flex:none;accent-color:#FF773D}
 .tiny{font-size:13px;color:var(--soft);margin:4px 0 8px}
 .up{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:light-dark(#f6e4cf,#4a2e25);margin-bottom:12px}.up span{color:var(--soft);font-size:15px}.up em{font-style:normal;font-weight:700}.up .btn{align-self:flex-start;margin-top:4px}
 .qo{display:grid;gap:10px;margin:14px 0 6px}.qb{min-height:56px;border:2px solid var(--line);border-radius:16px;background:transparent;font-weight:700;text-align:left;padding:12px 16px}.qb:hover{border-color:#FF773D}
@@ -692,6 +693,8 @@ let S={owned:{},name:'',keys:0,style:'chic',asst:'Lila',step:'facade',list:false
 try{const s=JSON.parse(localStorage.getItem('herera-maison')||'null');if(s)S=Object.assign(S,s)}catch(e){}
 if(!['chic','glam','boho'].includes(S.style))S.style='chic';S.asst=({Alma:'Lila',Nova:'Manel',Luna:'Line'})[S.asst]||S.asst;S.owned=S.owned||{};S.claimed=S.claimed||{};
 const save=()=>{try{localStorage.setItem('herera-maison',JSON.stringify(S))}catch(e){}};
+// Inscription : envoie prénom + email à Systeme.io via la fonction Netlify. Ne bloque jamais la visiteuse.
+const inscrire=(prenom,email,news)=>{try{fetch('/.netlify/functions/inscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prenom,email,news:!!news}),keepalive:true}).catch(()=>{})}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 
 const ic={
@@ -816,7 +819,7 @@ $('tourBody').addEventListener('click',e=>{const t=e.target.closest('.choice');i
 async function enter(){S.step='home';save();home();show('s-home');if(!S.claimed.welcome){S.claimed.welcome=1;save();await gift(20,'Tes premières clés, offertes')}}
 $('next').onclick=()=>{if(step<4){step++;tour()}else enter()};
 $('skip').onclick=enter;
-$('nameForm').addEventListener('submit',async e=>{e.preventDefault();ac();if(!$('nm').value.trim()){$('nm').focus();return toast('Ton prénom, pour graver ta sonnette')}if(!$('em').checkValidity()||!$('em').value){$('em').focus();return toast('Ton email, pour recevoir ton Coffret MY 2027 ERA')}S.name=$('nm').value.trim().slice(0,24);S.saved=1;S.news=$('nl').checked;S.claimed.coffret=1;save();await ring();S.step='tour';save();step=0;tour();show('s-tour')});
+$('nameForm').addEventListener('submit',async e=>{e.preventDefault();ac();if(!$('nm').value.trim()){$('nm').focus();return toast('Ton prénom, pour graver ta sonnette')}if(!$('em').checkValidity()||!$('em').value){$('em').focus();return toast('Ton email, pour recevoir ton Coffret MY 2027 ERA')}S.name=$('nm').value.trim().slice(0,24);S.saved=1;S.news=$('nl').checked;S.claimed.coffret=1;save();inscrire(S.name,$('em').value.trim(),S.news);await ring();S.step='tour';save();step=0;tour();show('s-tour')});
 $('doorSvg').addEventListener('click',()=>{ac();openEntry()});
 $('doorSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEntry()}});
 
@@ -1148,11 +1151,11 @@ function coffretForm(){
   if(S.claimed.coffret){sheet(`<h3 class="blk" id="ph">Déjà en route</h3><p class="sub">Ton Coffret MY 2027 ERA a été envoyé (démo).</p><div class="prow"><button class="btn ghost" type="button" data-act="close">Fermer</button></div>`);return}
   sheet(`<h3 class="blk" id="ph">Ton Coffret MY 2027 ERA offert</h3><p class="sub">5 outils pour poser ta nouvelle ère, offerts. Il arrive par email.</p>
   <form id="cfm" class="fm"><label for="cfn">Prénom</label><input id="cfn" autocomplete="given-name" value="${esc(S.name)}"><label for="cfe">Email</label><input id="cfe" type="email" autocomplete="email" required placeholder="prenom@exemple.fr">
-  <label class="ck"><input type="checkbox" id="cfl"> <span>Je veux aussi recevoir The Sunday Letter, le dimanche matin (facultatif)</span></label>
+  <label class="ck" hidden><input type="checkbox" id="cfl"> <span>Je veux aussi recevoir The Sunday Letter, le dimanche matin (facultatif)</span></label>
   <p class="tiny">Ton email sert à t'envoyer ton Coffret MY 2027 ERA et à sauvegarder ta maison et tes clés. Désinscription en un clic.</p>
   <button class="btn" type="submit">Recevoir mon Coffret MY 2027 ERA</button></form><div class="prow"><button class="btn ghost" type="button" data-act="close">Plus tard</button></div>`);
-  $('cfm').addEventListener('submit',async e=>{e.preventDefault();S.claimed.coffret=1;S.news=$('cfl').checked;S.saved=1;if($('cfn').value.trim())S.name=$('cfn').value.trim().slice(0,24);save();
-    sheet(`<h3 class="blk" id="ph">C'est envoyé !</h3><p class="sub">Ton Coffret MY 2027 ERA arrive dans ta boîte mail (démo : rien n'est envoyé). Ta maison et tes clés sont sauvegardées.${S.news?' Rendez-vous dimanche pour ta première Sunday Letter.':''}</p>
+  $('cfm').addEventListener('submit',async e=>{e.preventDefault();S.claimed.coffret=1;S.news=$('cfl').checked;S.saved=1;if($('cfn').value.trim())S.name=$('cfn').value.trim().slice(0,24);save();inscrire(S.name,$('cfe').value.trim(),S.news);
+    sheet(`<h3 class="blk" id="ph">C'est envoyé !</h3><p class="sub">Ton Coffret MY 2027 ERA arrive dans ta boîte mail. Ta maison et tes clés sont sauvegardées.${S.news?' Rendez-vous dimanche pour ta première Sunday Letter.':''}</p>
     <div class="up"><b>Et pour aller plus loin : The 2027 Reset</b><span>Agenda, workbook 90 jours, budget, objectifs et bilans. Le compagnon de ton Coffret MY 2027 ERA.</span><em>Prix à définir</em><button class="btn dark" type="button" data-act="reset27">Je découvre</button></div>
     <div class="prow"><button class="btn ghost" type="button" data-act="close">Retour à ma maison</button></div>`);
     if(curRoom==='studio'&&$('s-room').classList.contains('on'))roomView('studio');
