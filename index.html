@@ -82,13 +82,14 @@ button{cursor:pointer}
 .lpap .ldt{text-align:right;font-family:'DM Sans',sans-serif;font-size:13px;margin:0}
 .lpap .llogo{text-align:center;margin-top:12px}
 .lseal-wrap{text-align:center;padding:10px 0 6px}
+.lfree{width:100%;min-height:220px;margin-top:12px;border:2px solid var(--line);border-radius:14px;padding:14px;font-family:'Caveat',cursive;font-size:22px;line-height:1.35;background:transparent;color:inherit;resize:none;overflow:hidden}
 .lcnt{font-size:13px;font-weight:700;color:#7B8051;margin:10px 0 0}
 .lsg{margin:8px 0 2px;gap:6px}.lsg button{min-height:38px;font-size:13px;padding:6px 12px;text-align:left}
 .lshare{border-radius:22px;background:#40271F;color:#FFF3E5;padding:18px 16px;margin:16px 0 0;text-align:center}.lshare b{display:block;font-family:'Fraunces',serif;font-size:18px}.lshare p{margin:4px 0 12px;font-size:14px;color:#f2dccd}
 .lshare img{width:100%;max-width:200px;display:block;margin:0 auto 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .shb{display:flex;flex-direction:column;gap:10px}.shb button{min-height:50px;border:0;border-radius:99px;font-weight:700;font-size:16px}.shb .ig{background:linear-gradient(90deg,#FF773D,#E0457E);color:#fff}.shb .fb{background:#FFF3E5;color:#40271F}.shb .sv{background:transparent;color:#FFF3E5;text-decoration:underline;min-height:44px}
 .lseal{width:120px;height:120px;margin:10px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f07aa6,#E0457E 55%,#b8335f);display:grid;place-items:center;box-shadow:0 6px 0 #9d2a52,0 12px 24px rgba(64,39,31,.3)}
-.lseal span{font-family:'Yellowtail',cursive;font-size:62px;color:#FFF3E5;line-height:1;margin-top:-8px}
+.lseal{position:relative}.lseal:before{content:"";position:absolute;inset:10px;border-radius:50%;border:3px dashed rgba(255,243,229,.55)}
 .lseal.stamp{animation:stamp .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes stamp{0%{transform:scale(2.4) rotate(-20deg);opacity:0}60%{transform:scale(.92) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 
@@ -1579,15 +1580,13 @@ async function miCanvas(){const R=mScore(),P=MPR[R[0].k],T=MSTY[miDA()],W=1080,H
 function miWrap(x,t,w){const ws=t.split(' '),L=[];let l='';for(const k of ws){const tt=l?l+' '+k:k;if(x.measureText(tt).width>w&&l){L.push(l);l=k}else l=tt}if(l)L.push(l);return L}
 async function miStoryPreview(){try{const cv=await miCanvas();const im=$('miImg');if(im)im.src=cv.toDataURL('image/png')}catch(e){}}
 async function miShare(){let blob;try{const cv=await miCanvas();blob=await new Promise(r=>cv.toBlob(r,'image/png'))}catch(e){toast('Appuie longuement sur l\'aperçu pour l\'enregistrer');return}
- let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
- if(dl){try{await dl.save({filename:'mon-reflet-her-era.png',data:blob});toast('Ta story est prête à partager');return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}
- try{const f=new File([blob],'mon-reflet-her-era.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Mon reflet HER ERA'});return}}catch(e){if(e&&e.name==='AbortError')return}
- toast('Appuie longuement sur l\'aperçu pour l\'enregistrer')}
+ return shareImg(blob,'mon-reflet-her-era.png','ig','Ta story est prête à partager')}
 
 /* ===== Lettre au futur moi ===== */
 const LST=[
 {t:"Où j'en suis",k:'Étape 1'},{t:'Ce que je laisse derrière moi',k:'Étape 2'},{t:'Mes intentions pour 2027',k:'Étape 3'},{t:'Mes trois engagements',k:'Étape 4'},
-{t:'Comment je me soutiendrai',k:'Étape 5'},{t:'Ce que je veux célébrer',k:'Étape 6'},{t:'Ma signature',k:'Étape 7'}];
+{t:'Comment je me soutiendrai',k:'Étape 5'},{t:'Ce que je veux célébrer',k:'Étape 6'},{t:'Mes mots à moi',k:'Étape 7 · facultative'},{t:'Ma signature',k:'Étape 8'}];
+const LFP=["Ce que j'ai besoin d'entendre aujourd'hui, c'est ","Je suis fière de toi parce que ","J'ai peur de ","Si tu lis cette lettre, j'espère que ","N'oublie jamais que "];
 const LINT=["Je choisis la douceur envers moi-même","Je m'autorise à essayer, même sans être prête","Je fais passer ma santé avant ma to-do list","J'ose demander de l'aide","Je célèbre chaque petite victoire","Je protège mon temps et mon énergie","Je crois en mes idées","J'apprends à dire non sans me justifier","Je construis mon indépendance financière, pas à pas","Je m'entoure de personnes qui m'élèvent","Je termine ce que je commence","Je prends ma place"];
 const LENGS={'Lancer mon projet':["consacrer 15 minutes par jour à mon projet","choisir une seule idée et la tester d'ici 30 jours","parler de mon projet à 3 personnes ce mois-ci","publier un contenu par semaine","bloquer 2 créneaux fixes par semaine pour mon projet"],
 'Prendre soin de moi':["m'accorder 15 minutes chaque matin","marcher 20 minutes trois fois par semaine","me coucher avant 23 h en semaine","boire un grand verre d'eau au réveil","prendre un vrai moment pour moi chaque dimanche"],
@@ -1618,8 +1617,8 @@ function lInit(){const le=lS(),a=le.a,mi=(S.mi&&S.mi.v===2&&S.mi.a)||{};
 function lCard(){const le=lS();const d=lArrive();return `<button class="tc" type="button" data-lettre="1" style="background:#40271F;color:#FFF3E5"><span class="ico" style="background:#E0457E;color:#FFF3E5">✉</span><span><b>Lettre au futur moi</b><small style="color:#f2dccd">${le.sealed?(d?'Scellée · arrive en '+d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'Scellée et gardée'):'7 étapes, environ 15 minutes'}</small></span><span class="st" style="color:#FF773D">${le.sealed?'Ouvrir':Object.keys(le.a).length>4?'Continuer':'Écrire'}</span></button>`}
 function lOpen(){lInit();LV=lS().sealed?{v:'sealed'}:{v:'step',i:0};$('le').classList.add('on');lDraw()}
 function lClose(){$('le').classList.remove('on');if($('s-room').classList.contains('on'))roomView(curRoom)}
-$('leX').onclick=()=>{if(LV.v==='step'&&LV.i>0){LV.i--;lDraw()}else if(LV.v==='prev'){LV={v:'step',i:6};lDraw()}else lClose()};
-function lHead(){const n=LV.v==='step'?LV.i+1:LV.v==='prev'?8:9;$('leBar').style.width=Math.round(100*Math.min(n,8)/8)+'%';$('lePg').textContent=LV.v==='step'?`Étape ${LV.i+1} sur 7 · environ ${Math.max(2,(7-LV.i)*2)} min`:LV.v==='prev'?'Relis ta lettre, puis choisis quand la recevoir':'Ta lettre est scellée';$('leX').textContent=(LV.v==='step'&&LV.i>0)||LV.v==='prev'?'← Précédent':'← Maison'}
+$('leX').onclick=()=>{if(LV.v==='step'&&LV.i>0){LV.i--;lDraw()}else if(LV.v==='prev'){LV={v:'step',i:7};lDraw()}else lClose()};
+function lHead(){const n=LV.v==='step'?LV.i+1:LV.v==='prev'?9:10;$('leBar').style.width=Math.round(100*Math.min(n,9)/9)+'%';$('lePg').textContent=LV.v==='step'?`Étape ${LV.i+1} sur 8 · environ ${Math.max(2,(8-LV.i)*2)} min`:LV.v==='prev'?'Relis ta lettre, puis choisis quand la recevoir':'Ta lettre est scellée';$('leX').textContent=(LV.v==='step'&&LV.i>0)||LV.v==='prev'?'← Précédent':'← Maison'}
 function lChips(list,sel,attr){return `<div class="mop">${list.map((o,i)=>`<button type="button" ${attr}="${i}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('')}</div>`}
 function lDraw(){lHead();const B=$('leB'),F=$('leF'),a=lS().a;B.scrollTop=0;
  if(LV.v==='step'){const s=LST[LV.i];let h=`<p class="k">${s.k}</p><h3>${esc(s.t)}</h3>`;
@@ -1630,26 +1629,31 @@ function lDraw(){lHead();const B=$('leB'),F=$('leF'),a=lS().a;B.scrollTop=0;
   if(LV.i===4){const L=LSUP;
    h+=`<p class="hint">Quand ce sera difficile, je me rappellerai que…</p><div class="mop col">${L.map((p,i)=>`<button type="button" data-sp="${i}" aria-pressed="${a.s4===p}">${esc(p)}</button>`).join('')}</div><label class="mlbl">Ou avec mes mots</label><input type="text" data-f="s4" maxlength="140" value="${esc(L.includes(a.s4)?'':a.s4||'')}" placeholder="je n'ai pas besoin d'être parfaite pour avancer">`;LV.ph=L}
   if(LV.i===5)h+=`<p class="hint">Imagine-toi le 31 décembre 2027. Qu'est-ce qui te rendrait fière ?</p><p class="lpre">Le 31 décembre 2027, je veux pouvoir te dire…</p><textarea data-f="s5" maxlength="400" placeholder="…que j'ai osé, que j'ai lancé, que j'ai pris soin de moi.">${esc(a.s5||'')}</textarea>`;
-  if(LV.i===6)h+=`<p class="hint">Signe ta lettre, comme une promesse.</p><label class="mlbl">Mon prénom</label><input type="text" data-f="name" maxlength="24" value="${esc(a.name||'')}"><label class="mlbl">Mon mot de l'année</label><input type="text" data-f="word" maxlength="16" value="${esc(a.word||'')}" placeholder="audace, douceur, élan…"><p class="hint" style="margin-top:12px">Date : ${esc(lToday())}</p>`;
-  B.innerHTML=h;F.innerHTML=`<button class="btn ghost" type="button" data-lg="${LV.i?'prev':'close'}">${LV.i?'Précédent':'Plus tard'}</button><button class="btn" type="button" data-lg="next">${LV.i<6?'Suivant':'Voir ma lettre'}</button>`;
-  B.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{a[el.dataset.f]=el.value;if(el.dataset.f==='s4')B.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed','false'));save()}));
+  if(LV.i===6)h+=`<p class="hint">Écris-toi comme à ta meilleure amie. Personne d'autre ne lira ces mots. Prends toute la place dont tu as besoin.</p><p class="k" style="margin:0 0 6px">Si tu bloques, commence par…</p><div class="mop lsg">${LFP.map((t,i)=>`<button type="button" data-fp="${i}">${esc(t.trim())}…</button>`).join('')}</div><textarea class="lfree" data-f="free" maxlength="6000" placeholder="Chère moi,…">${esc(a.free||'')}</textarea><p class="lcnt" id="lfc">${(a.free||'').length} / 6000</p>`;
+  if(LV.i===7)h+=`<p class="hint">Signe ta lettre, comme une promesse.</p><label class="mlbl">Mon prénom</label><input type="text" data-f="name" maxlength="24" value="${esc(a.name||'')}"><label class="mlbl">Mon mot de l'année</label><input type="text" data-f="word" maxlength="16" value="${esc(a.word||'')}" placeholder="audace, douceur, élan…"><p class="hint" style="margin-top:12px">Date : ${esc(lToday())}</p>`;
+  B.innerHTML=h;F.innerHTML=`<button class="btn ghost" type="button" data-lg="${LV.i?'prev':'close'}">${LV.i?'Précédent':'Plus tard'}</button><button class="btn" type="button" data-lg="next">${LV.i<7?(LV.i===6&&!(a.free||'').trim()?'Passer':'Suivant'):'Voir ma lettre'}</button>`;
+  const fr=B.querySelector('.lfree');const grow=()=>{if(fr){fr.style.height='auto';fr.style.height=Math.max(220,fr.scrollHeight+4)+'px';const c=$('lfc');if(c)c.textContent=fr.value.length+' / 6000'}};grow();
+  B.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{a[el.dataset.f]=el.value;grow();if(el.dataset.f==='free'){const nb=$('leF').querySelector('[data-lg="next"]');if(nb)nb.textContent=el.value.trim()?'Suivant':'Passer'}if(el.dataset.f==='s4')B.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed','false'));save()}));
   B.querySelectorAll('[data-e]').forEach(el=>el.addEventListener('input',()=>{a.eng[+el.dataset.e][el.dataset.ef]=el.value;save()}));return}
  if(LV.v==='prev'){B.innerHTML=`<p class="k">Ta lettre</p><h3>Relis-toi avec douceur</h3>${lPaper()}<p class="k" style="margin-top:18px">Quand veux-tu la recevoir ?</p><div class="mop col">${LDEL.map(([t,m])=>`<button type="button" data-dl="${m}" aria-pressed="${lS().del===m}">${esc(t[0].toUpperCase()+t.slice(1))}</button>`).join('')}</div><p class="hint" style="margin-top:12px">Ta lettre est conservée uniquement pour te l'envoyer à la date choisie. Personne d'autre ne la lit.</p>`;
   F.innerHTML=`<button class="btn ghost" type="button" data-lg="edit">Modifier</button><button class="btn" type="button" data-lg="seal">Sceller ma lettre</button>`;return}
- if(LV.v==='sealed'){const d=lArrive();B.innerHTML=`<div class="lseal-wrap"><div class="lseal" aria-hidden="true"><span>h</span></div><p class="k">Lettre scellée</p><h3>${d?'Rendez-vous le '+esc(d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):'Ta lettre est gardée précieusement'}</h3><p class="hint">${d?'Elle arrivera dans ta boîte mail. Ce jour-là, prends 5 minutes pour la relire.':'Tu peux la relire quand tu veux, ici.'}</p></div>
+ if(LV.v==='sealed'){const d=lArrive();B.innerHTML=`<div class="lseal-wrap"><div class="lseal" aria-hidden="true">${lLogoSeal()}</div><p class="k">Lettre scellée</p><h3>${d?'Rendez-vous le '+esc(d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):'Ta lettre est gardée précieusement'}</h3><p class="hint">${d?'Elle arrivera dans ta boîte mail. Ce jour-là, prends 5 minutes pour la relire.':'Tu peux la relire quand tu veux, ici.'}</p></div>
 <div class="prow" style="justify-content:center"><button class="btn dark" type="button" data-lx="read">Relire</button><button class="btn" type="button" data-lx="dl">Télécharger</button></div>
+<div class="lshare"><b>Partage ton moment</b><p>Une story qui garde ta lettre secrète, mais donne envie à tes amies d'écrire la leur.</p><img id="lsImg" alt="Ta story : lettre scellée"><div class="shb"><button class="ig" type="button" data-lx="ig">Publier sur Instagram</button><button class="fb" type="button" data-lx="fb">Partager sur Facebook</button><button class="sv" type="button" data-lx="sv">Enregistrer l'image</button></div></div>
 <div class="mbr"><b>Pour tenir tes engagements</b><p>The 2027 Reset t'accompagne pendant 90 jours : workbook, bilans et petites missions pour transformer ta lettre en actions.</p><button class="btn dark" type="button" data-lx="reset">Découvrir The 2027 Reset</button></div>
 <div class="prow" style="margin-top:14px;justify-content:center"><button class="btn ghost" type="button" data-lx="demo">Simuler l'arrivée de la lettre (démo)</button><button class="btn ghost" type="button" data-lx="new">Écrire une nouvelle lettre</button></div>`;
-  F.innerHTML=`<button class="btn" type="button" data-lg="close">Retour à la maison</button>`;return}
+  F.innerHTML=`<button class="btn" type="button" data-lg="close">Retour à la maison</button>`;lStoryPreview();return}
  if(LV.v==='arrive'){B.innerHTML=`<p class="k">Ta boîte mail · ${esc(lMonth())}</p><h3>Une lettre t'attend, ${esc(a.name||nm())}</h3><p class="hint">Tu l'as écrite le ${esc(new Date(lS().ts||Date.now()).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))}.</p>${lPaper()}<p class="k" style="margin-top:18px">Où en es-tu ?</p><div class="mop col"><button type="button" data-lx="proud">Je suis fière de moi</button><button type="button" data-lx="adjust">J'ajuste mes engagements</button><button type="button" data-lx="new">J'écris une nouvelle lettre</button></div><p class="hint" style="margin-top:12px">Un engagement pas tenu n'est pas un échec : on ajuste, ensemble.</p>`;
   F.innerHTML=`<button class="btn ghost" type="button" data-lg="sealedv">Retour</button>`}
 }
 function lPaper(){const a=lS().a,P=LPAP[lDA()],eng=a.eng.filter(e=>e.f.trim());const back=[...a.back,a.s2&&a.s2.trim()].filter(Boolean);
- return `<div class="lpap" style="background:${P.p};color:${P.i};--la:${P.a};--ll:${P.l}"><p class="lh">Chère moi de ${esc(lMonth())},</p><p>${esc(a.s1||'')}</p>${(a.int||[]).length?`<p>Cette année, j'ai choisi mes intentions :</p><ul>${a.int.map(t=>`<li>${esc(t)}.</li>`).join('')}</ul>`:''}${back.length?`<p>Je te promets de ne plus ${esc(lJoin(back).replace(/^ne plus /,''))}.</p>`:''}${eng.length?`<p>Je m'engage :</p><ul>${eng.map(e=>`<li>à ${esc(e.f.replace(/^à /,''))}${e.w.trim()?', parce que '+esc(e.w.replace(/^parce que /,'')):''}.</li>`).join('')}</ul>`:''}${a.s4?`<p>Quand ce sera difficile, je me rappellerai que ${esc(a.s4.replace(/^que /,''))}</p>`:''}${a.s5?`<p>Le 31 décembre 2027, je veux pouvoir te dire ${esc(a.s5)}</p>`:''}<p class="lsig">${esc(a.name||nm())}${a.word?`<span>${esc(a.word)}</span>`:''}</p><p class="ldt">${esc(lToday())}</p><div class="llogo">${lLogoHtml(P.p)}</div></div>`}
+ return `<div class="lpap" style="background:${P.p};color:${P.i};--la:${P.a};--ll:${P.l}"><p class="lh">Chère moi de ${esc(lMonth())},</p><p>${esc(a.s1||'')}</p>${(a.int||[]).length?`<p>Cette année, j'ai choisi mes intentions :</p><ul>${a.int.map(t=>`<li>${esc(t)}.</li>`).join('')}</ul>`:''}${back.length?`<p>Je te promets de ne plus ${esc(lJoin(back).replace(/^ne plus /,''))}.</p>`:''}${eng.length?`<p>Je m'engage :</p><ul>${eng.map(e=>`<li>à ${esc(e.f.replace(/^à /,''))}${e.w.trim()?', parce que '+esc(e.w.replace(/^parce que /,'')):''}.</li>`).join('')}</ul>`:''}${a.s4?`<p>Quand ce sera difficile, je me rappellerai que ${esc(a.s4.replace(/^que /,''))}</p>`:''}${a.s5?`<p>Le 31 décembre 2027, je veux pouvoir te dire ${esc(a.s5)}</p>`:''}${(a.free||'').trim()?a.free.trim().split(/\n\s*\n|\n/).filter(t=>t.trim()).map(t=>`<p>${esc(t.trim())}</p>`).join(''):''}<p class="lsig">${esc(a.name||nm())}${a.word?`<span>${esc(a.word)}</span>`:''}</p><p class="ldt">${esc(lToday())}</p><div class="llogo">${lLogoHtml(P.p)}</div></div>`}
+function lLogoSeal(){return `<div style="position:relative;display:inline-block;padding-top:16px;margin-left:14px;line-height:normal"><span style="font-family:'Archivo Black',sans-serif;font-size:28px;color:#40271F">ERA</span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF773D;margin-left:2px"></span><span style="position:absolute;left:-14px;top:0;font-family:Yellowtail,cursive;font-size:30px;color:#FFF3E5;-webkit-text-stroke:5px #E0457E;paint-order:stroke fill;transform:rotate(-9deg)">her</span></div>`}
 function lLogoHtml(bg){return `<div style="position:relative;display:inline-block;padding-top:9px;line-height:normal"><span style="font-family:'Archivo Black',sans-serif;font-size:34px;color:#40271F">ERA</span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF773D;margin-left:2px"></span><span style="position:absolute;left:-9px;top:0;font-family:Yellowtail,cursive;font-size:25px;color:#E0457E;-webkit-text-stroke:3px ${bg};paint-order:stroke fill;transform:rotate(-9deg)">her</span></div>`}
 $('leB').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const a=lS().a;
  if(b.dataset.bk!=null){const o=LBACK[+b.dataset.bk];a.back=a.back.includes(o)?a.back.filter(x=>x!==o):a.back.concat(o);save();return lDraw()}
  if(b.dataset.in!=null){const o=LINT[+b.dataset.in];if(a.int.includes(o))a.int=a.int.filter(x=>x!==o);else if(a.int.length<3)a.int=a.int.concat(o);else{toast('3 intentions maximum : retire-en une pour changer');return}save();const sc=$('leB').scrollTop;lDraw();$('leB').scrollTop=sc;return}
+ if(b.dataset.fp!=null){const t=LFP[+b.dataset.fp];a.free=((a.free||'').replace(/\s+$/,'')+((a.free||'').trim()?'\n\n':'')+t).slice(0,6000);save();lDraw();const ta=$('leB').querySelector('.lfree');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);ta.scrollIntoView({block:'center'})}return}
  if(b.dataset.sg!=null){const [i,j]=b.dataset.sg.split(':').map(Number),e=a.eng[i],sg=LENGS[e.p]||LENGS['Prendre soin de moi'];e.f=sg[j];save();const sc=$('leB').scrollTop;lDraw();$('leB').scrollTop=sc;return}
  if(b.dataset.sp!=null){a.s4=LV.ph[+b.dataset.sp];save();return lDraw()}
  if(b.dataset.dl!=null){lS().del=+b.dataset.dl;save();return lDraw()}
@@ -1657,6 +1661,7 @@ $('leB').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(x==='read'){LV={v:'arrive'};return lDraw()}
  if(x==='demo'){LV={v:'arrive'};return lDraw()}
  if(x==='dl')return lDownload();
+ if(x==='ig'||x==='fb'||x==='sv')return lShare(x);
  if(x==='reset'){toast('Page The 2027 Reset : à venir');return}
  if(x==='proud'){toast('Bravo. Prends un instant pour le savourer.');return}
  if(x==='adjust'){LV={v:'step',i:3};lS().sealed=0;save();return lDraw()}
@@ -1668,28 +1673,90 @@ $('leF').addEventListener('click',async e=>{const b=e.target.closest('[data-lg]'
  if(g==='edit'){LV={v:'step',i:0};return lDraw()}
  if(g==='sealedv'){LV={v:'sealed'};return lDraw()}
  if(g==='next'){if(LV.i===3&&!lS().a.eng.some(x=>x.f.trim())){toast('Écris au moins un engagement, ou touche une idée');return}
-  if(LV.i<6){LV.i++;return lDraw()}LV={v:'prev'};return lDraw()}
+  if(LV.i<7){LV.i++;return lDraw()}LV={v:'prev'};return lDraw()}
  if(g==='seal'){const le=lS();if(le.del==null){toast('Choisis quand recevoir ta lettre');return}le.sealed=1;le.ts=Date.now();save();LV={v:'sealed'};lDraw();
   const s=$('leB').querySelector('.lseal');if(s&&!RM){s.classList.add('stamp')}
   if(!S.claimed.lettre){S.claimed.lettre=1;save();setTimeout(()=>gift(5,'Trophée : Lettre scellée'),RM?100:900)}}
 });
-async function lDownload(){const a=lS().a,P=LPAP[lDA()],W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+async function lDownload(){const a=lS().a,P=LPAP[lDA()],W=1240,M=140,TW=W-2*M;
  try{await Promise.all(["600 40px Caveat","italic 800 40px Fraunces","60px Yellowtail","60px 'Archivo Black'","500 30px 'DM Sans'"].map(f=>document.fonts.load(f)))}catch(e){}
+ const back=[...a.back,a.s2&&a.s2.trim()].filter(Boolean),P2=[];
+ P2.push(a.s1||'');if((a.int||[]).length)P2.push('Cette année, j\'ai choisi mes intentions : '+a.int.map(t=>t.charAt(0).toLowerCase()+t.slice(1)).join(' ; ')+'.');if(back.length)P2.push('Je te promets de ne plus '+lJoin(back)+'.');
+ a.eng.filter(e=>e.f.trim()).forEach(e=>P2.push('• Je m\'engage à '+e.f.replace(/^à /,'')+(e.w.trim()?', parce que '+e.w.replace(/^parce que /,''):'')+'.'));
+ if(a.s4)P2.push('Quand ce sera difficile, je me rappellerai que '+a.s4.replace(/^que /,''));if(a.s5)P2.push('Le 31 décembre 2027, je veux pouvoir te dire '+a.s5);
+ (a.free||'').trim().split(/\n/).forEach(t=>{if(t.trim())P2.push(t.trim())});
+ const mx=document.createElement('canvas').getContext('2d');mx.font="600 44px Caveat";const LS=P2.map(t=>miWrap(mx,t,TW));
+ const body=LS.reduce((h,l)=>h+l.length*56+22,0),H=Math.max(1754,290+body+420),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  x.fillStyle=P.p;x.fillRect(0,0,W,H);x.strokeStyle=P.a;x.lineWidth=4;x.strokeRect(60,60,W-120,H-120);
- x.fillStyle=P.i;x.textAlign='left';let y=200;const M=140,TW=W-2*M;
+ x.fillStyle=P.i;x.textAlign='left';let y=200;
  x.font="italic 800 58px Fraunces";x.fillText(`Chère moi de ${lMonth()},`,M,y);y+=90;
- const para=t=>{x.font="600 44px Caveat";miWrap(x,t,TW).forEach(l=>{if(y<H-330){x.fillText(l,M,y);y+=56}});y+=22};
- const back=[...a.back,a.s2&&a.s2.trim()].filter(Boolean);
- para(a.s1||'');if((a.int||[]).length)para('Cette année, j\'ai choisi mes intentions : '+a.int.map(t=>t.charAt(0).toLowerCase()+t.slice(1)).join(' ; ')+'.');if(back.length)para('Je te promets de ne plus '+lJoin(back)+'.');
- a.eng.filter(e=>e.f.trim()).forEach(e=>para('• Je m\'engage à '+e.f.replace(/^à /,'')+(e.w.trim()?', parce que '+e.w.replace(/^parce que /,''):'')+'.'));
- if(a.s4)para('Quand ce sera difficile, je me rappellerai que '+a.s4.replace(/^que /,''));if(a.s5)para('Le 31 décembre 2027, je veux pouvoir te dire '+a.s5);
+ x.font="600 44px Caveat";LS.forEach(L=>{L.forEach(l=>{x.fillText(l,M,y);y+=56});y+=22});
  x.textAlign='right';x.font="64px Yellowtail";x.fillStyle=P.a;x.fillText((a.name||nm())+(a.word?' · '+a.word:''),W-M,H-300);
  x.font="500 30px 'DM Sans'";x.fillStyle=P.i;x.fillText(lToday(),W-M,H-250);
  miLogo(x,W/2,H-120,90,'#40271F','#E0457E',P.p);
- const blob=await new Promise(r=>cv.toBlob(r,'image/png'));let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
- if(dl){try{await dl.save({filename:'ma-lettre-her-era.png',data:blob});toast('Ta lettre est enregistrée');return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}
- try{const f=new File([blob],'ma-lettre-her-era.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
- toast('Téléchargement indisponible ici')}
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));return shareImg(blob,'ma-lettre-her-era.png','sv','Ta lettre est enregistrée')}
+
+/* ===== Enregistrer / partager une image ===== */
+async function shareImg(blob,name,kind,okMsg){
+ const f=new File([blob],name,{type:'image/png'});
+ if(kind!=='sv'||matchMedia('(pointer:coarse)').matches){try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}}
+ if(kind==='fb'){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent('https://her-era.fr'),'_blank','noopener');return}
+ let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
+ if(dl){try{await dl.save({filename:name,data:blob});toast(okMsg||'Image enregistrée');return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}
+ const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+ toast(kind==='ig'?'Image enregistrée : publie-la sur Instagram depuis ton téléphone':(okMsg||'Image enregistrée'))}
+
+/* ===== Sceau HER ERA (canvas) ===== */
+function lSealDraw(x,cx,cy,r){x.save();
+ x.fillStyle='#9d2a52';x.beginPath();x.arc(cx,cy+r*.09,r,0,Math.PI*2);x.fill();
+ const g=x.createRadialGradient(cx-r*.3,cy-r*.4,r*.1,cx,cy,r);g.addColorStop(0,'#f07aa6');g.addColorStop(.55,'#E0457E');g.addColorStop(1,'#b8335f');
+ x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();
+ x.strokeStyle='rgba(255,243,229,.55)';x.lineWidth=r*.05;x.setLineDash([r*.13,r*.1]);x.beginPath();x.arc(cx,cy,r*.84,0,Math.PI*2);x.stroke();x.setLineDash([]);
+ miLogo(x,cx+r*.13,cy+r*.27,r*.56,'#40271F','#FFF3E5','#E0457E');x.restore()}
+
+/* ===== Story « lettre scellée » (1080 × 1920) ===== */
+async function lStory(){const a=lS().a,le=lS(),W=1080,H=1920,k=2.9,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ try{await Promise.all(["700 40px 'DM Sans'","60px Yellowtail","60px 'Archivo Black'"].map(f=>document.fonts.load(f)))}catch(e){}
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+ const star=(cx,cy,s,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(cx,cy-s);x.quadraticCurveTo(cx,cy,cx+s,cy);x.quadraticCurveTo(cx,cy,cx,cy+s);x.quadraticCurveTo(cx,cy,cx-s,cy);x.quadraticCurveTo(cx,cy,cx,cy-s);x.fill()};
+ x.fillStyle='#40271F';x.fillRect(0,0,W,H);x.translate((W-324*k)/2,250-62*k);const C=162*k;x.textAlign='center';x.textBaseline='alphabetic';
+ const d=lArrive(),days=d?Math.max(1,Math.ceil((d-Date.now())/864e5)):0;
+ x.fillStyle='#F5A9CE';x.font="700 "+(13*k)+"px 'DM Sans'";if('letterSpacing' in x)x.letterSpacing=(1.8*k)+'px';
+ x.fillText(d?"MA LETTRE S'OUVRE DANS":'MA LETTRE EST',C,77*k);if('letterSpacing' in x)x.letterSpacing='0px';
+ if(d){x.fillStyle='#FF773D';x.font=(96*k)+"px 'Archivo Black'";x.fillText(String(days),C,170*k);x.fillStyle='#FFF3E5';x.font="700 "+(22*k)+"px 'DM Sans'";x.fillText(days>1?'jours':'jour',C,204*k)}
+ else{x.fillStyle='#FF773D';x.font=(52*k)+"px 'Archivo Black'";x.fillText('SCELLÉE',C,160*k)}
+ // enveloppe
+ x.save();x.translate(162*k,325*k);x.rotate(4*Math.PI/180);const ew=220*k,eh=146*k,ex=-ew/2,ey=-eh/2;
+ rr(ex,ey,ew,eh,8*k);x.fillStyle='#FFF3E5';x.fill();
+ x.strokeStyle='rgba(64,39,31,.35)';x.lineWidth=1.5*k;x.beginPath();x.moveTo(ex,ey+eh);x.lineTo(0,ey+eh*.42);x.lineTo(ex+ew,ey+eh);x.stroke();
+ x.fillStyle='#fde3ef';x.beginPath();x.moveTo(ex,ey);x.lineTo(ex+ew,ey);x.lineTo(0,ey+84*k);x.closePath();x.fill();
+ rr(ex,ey,ew,eh,8*k);x.lineWidth=3*k;x.strokeStyle='#40271F';x.stroke();
+ lSealDraw(x,0,ey+86*k,42*k);x.restore();
+ // tampon
+ x.save();x.translate(68*k,250*k);x.rotate(-10*Math.PI/180);x.font=(12*k)+"px 'Archivo Black'";
+ const sl=['SCELLÉE LE',new Date(le.ts||Date.now()).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}).toUpperCase()],sw=Math.max(...sl.map(t=>x.measureText(t).width))+22*k;
+ rr(-sw/2,-22*k,sw,44*k,8*k);x.fillStyle='rgba(255,243,229,.88)';x.fill();x.lineWidth=3*k;x.strokeStyle='#E0457E';x.stroke();
+ x.fillStyle='#E0457E';x.fillText(sl[0],0,-4*k);x.fillText(sl[1],0,12*k);x.restore();
+ star(285*k,255*k,10*k,'#F5A9CE');star(78*k,404*k,7*k,'#FF773D');
+ // pastilles
+ const ne=a.eng.filter(e=>e.f.trim()).length,ni=(a.int||[]).length,ch=[];
+ if(ni)ch.push(ni+(ni>1?' intentions':' intention'));if(ne)ch.push(ne+(ne>1?' engagements':' engagement'));ch.push('1 promesse');
+ x.font="700 "+(12*k)+"px 'DM Sans'";const cw=ch.map(t=>x.measureText(t).width+22*k),gap=6*k;
+ const rows=[[0,1].filter(i=>i<ch.length-1),[ch.length-1]];if(ch.length<3){rows.length=0;rows.push(ch.map((_,i)=>i))}
+ rows.forEach((row,ri)=>{const tw=row.reduce((s2,i)=>s2+cw[i],0)+gap*(row.length-1);let cx0=C-tw/2;const cy=(420+ri*36)*k;
+  row.forEach(i=>{rr(cx0,cy,cw[i],28*k,14*k);x.lineWidth=2*k;x.strokeStyle='#F5A9CE';x.stroke();x.fillStyle='#F5A9CE';x.fillText(ch[i],cx0+cw[i]/2,cy+19*k);cx0+=cw[i]+gap})});
+ // bouton
+ x.save();x.translate(C,516*k);x.rotate(-2*Math.PI/180);x.font="700 "+(15*k)+"px 'DM Sans'";const ct="Et toi, tu t'écris quoi ?",bw=x.measureText(ct).width+(32+34)*k;
+ rr(-bw/2,-20*k+6*k,bw,40*k,14*k);x.fillStyle='rgba(0,0,0,.25)';x.fill();rr(-bw/2,-20*k,bw,40*k,14*k);x.fillStyle='#FF773D';x.fill();
+ x.textAlign='left';x.fillStyle='#40271F';x.fillText(ct,-bw/2+16*k,5*k);x.beginPath();x.arc(bw/2-29*k,0,13*k,0,Math.PI*2);x.fill();
+ x.fillStyle='#FFF3E5';x.textAlign='center';x.fillText('→',bw/2-29*k,5*k);x.restore();
+ // mention
+ x.font="500 "+(13*k)+"px 'DM Sans'";const m1='Écris ta lettre aussi sur ',m2='her-era.fr';x.font="500 "+(13*k)+"px 'DM Sans'";const w1=x.measureText(m1).width;x.font="700 "+(13*k)+"px 'DM Sans'";const w2=x.measureText(m2).width;
+ x.textAlign='left';const mx0=C-(w1+w2)/2;x.font="500 "+(13*k)+"px 'DM Sans'";x.fillStyle='#FFF3E5';x.fillText(m1,mx0,562*k);x.font="700 "+(13*k)+"px 'DM Sans'";x.fillStyle='#F5A9CE';x.fillText(m2,mx0+w1,562*k);
+ return cv}
+async function lStoryPreview(){try{const cv=await lStory();const im=$('lsImg');if(im)im.src=cv.toDataURL('image/png')}catch(e){}}
+async function lShare(kind){let blob;try{const cv=await lStory();blob=await new Promise(r=>cv.toBlob(r,'image/png'))}catch(e){toast('Appuie longuement sur l\'image pour l\'enregistrer');return}
+ return shareImg(blob,'ma-lettre-scellee-her-era.png',kind,'Ta story est enregistrée')}
 
 /* ===== Carnet d'ambitions ===== */
 const CU=[
