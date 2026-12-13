@@ -82,6 +82,11 @@ button{cursor:pointer}
 .lpap .ldt{text-align:right;font-family:'DM Sans',sans-serif;font-size:13px;margin:0}
 .lpap .llogo{text-align:center;margin-top:12px}
 .lseal-wrap{text-align:center;padding:10px 0 6px}
+.lcnt{font-size:13px;font-weight:700;color:#7B8051;margin:10px 0 0}
+.lsg{margin:8px 0 2px;gap:6px}.lsg button{min-height:38px;font-size:13px;padding:6px 12px;text-align:left}
+.lshare{border-radius:22px;background:#40271F;color:#FFF3E5;padding:18px 16px;margin:16px 0 0;text-align:center}.lshare b{display:block;font-family:'Fraunces',serif;font-size:18px}.lshare p{margin:4px 0 12px;font-size:14px;color:#f2dccd}
+.lshare img{width:100%;max-width:200px;display:block;margin:0 auto 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.shb{display:flex;flex-direction:column;gap:10px}.shb button{min-height:50px;border:0;border-radius:99px;font-weight:700;font-size:16px}.shb .ig{background:linear-gradient(90deg,#FF773D,#E0457E);color:#fff}.shb .fb{background:#FFF3E5;color:#40271F}.shb .sv{background:transparent;color:#FFF3E5;text-decoration:underline;min-height:44px}
 .lseal{width:120px;height:120px;margin:10px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f07aa6,#E0457E 55%,#b8335f);display:grid;place-items:center;box-shadow:0 6px 0 #9d2a52,0 12px 24px rgba(64,39,31,.3)}
 .lseal span{font-family:'Yellowtail',cursive;font-size:62px;color:#FFF3E5;line-height:1;margin-top:-8px}
 .lseal.stamp{animation:stamp .7s cubic-bezier(.3,1.6,.5,1)}
@@ -589,29 +594,40 @@ button{cursor:pointer}
 .bell.press .ripple{animation:rip 1s ease-out 2}
 .bell.press .ripple.b{animation-delay:.35s}
 @keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
-.finger{position:absolute;left:50%;top:69%;width:70px;margin-left:-28px;transform:translate(90px,240px) rotate(-18deg);transition:transform .7s cubic-bezier(.3,.8,.3,1);z-index:2;pointer-events:none}
-.bell.come .finger{transform:translate(0,22px) rotate(-4deg)}
-.bell.press .finger{transform:translate(0,8px) rotate(-4deg);transition:transform .12s}
-.bell.leave .finger{transform:translate(90px,260px) rotate(-18deg)}
-.ding{font-family:'Archivo Black',sans-serif;font-size:30px;color:#F5A9CE;opacity:0;transform:scale(.6);transition:all .3s}
-.bell.press .ding{opacity:1;transform:scale(1)}
+.finger{position:absolute;left:50%;top:69%;width:175px;margin:-35px 0 0 6px;transform:translate(200px,70px) rotate(-14deg);transform-origin:10% 40%;transition:transform .7s cubic-bezier(.3,.8,.3,1);z-index:2;pointer-events:none}
+.bell.come .finger{transform:translate(4px,0) rotate(-14deg)}
+.bell.press .finger{transform:translate(-6px,2px) rotate(-14deg);transition:transform .12s}
+.bell.leave .finger{transform:translate(200px,80px) rotate(-14deg)}
+.ding{margin:0;height:40px;font-family:'Archivo Black',sans-serif;font-size:30px;color:#F5A9CE;opacity:0;transform:scale(.6) translateY(8px);transition:all .3s}
+.bell.press .ding,.bell.pressed .ding{opacity:1;transform:none}
+.bell .plate{overflow:visible}.bell .note{position:absolute;font-size:22px;color:#F5A9CE;opacity:0}
+.bell.press .note{animation:nt 1.4s ease-out forwards}.bell.press .note.n2{animation-delay:.2s}
+@keyframes nt{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-70px) rotate(var(--r))}}
+.bell{overflow:hidden}
 .giftbox{position:relative;width:170px;height:170px;cursor:pointer;border:0;background:none;padding:0}
 .giftbox svg{position:absolute;left:0;width:170px}
 .gbase{bottom:0}
 .glid{top:18px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
-.gift.drop .giftbox{animation:drop .7s cubic-bezier(.3,1.4,.5,1)}
+.gift.drop .giftbox{animation:drop .55s cubic-bezier(.3,1.4,.5,1)}
 @keyframes drop{from{transform:translateY(-120vh) rotate(-12deg)}}
 .gift.shake .giftbox{animation:shk .45s 2}
 @keyframes shk{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-.gift.pop .glid{transform:translate(40px,-120px) rotate(38deg)}
+.gift.pop .glid{transform:translate(80px,-24px) rotate(32deg)}
+.gift h4{margin-bottom:20px!important}
 .fk{position:fixed;width:34px;height:34px;z-index:31;pointer-events:none;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
 .gnum{font-family:'Archivo Black',sans-serif;font-size:44px;color:#FF773D;opacity:0;transform:translateY(20px);transition:all .4s}
 .gift.pop .gnum{opacity:1;transform:none}
+.fk.sm{width:24px;height:24px;z-index:46;transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .7s}
+.kbub{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;width:min(488px,calc(100% - 24px));z-index:45;display:flex;align-items:center;gap:12px;background:#40271F;color:#FFF3E5;border-radius:18px;padding:12px 16px;box-shadow:0 0 0 2px #F5A9CE,0 10px 28px rgba(31,18,14,.35);transform:translate(-50%,-160%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s}
+.kbub.on{transform:translate(-50%,0);opacity:1}
+.kbub b{display:flex;align-items:center;gap:4px;font-family:'Archivo Black',sans-serif;color:#FF773D;font-size:18px;white-space:nowrap}
+.kbub span{font-size:14px;font-weight:700;line-height:1.3}
 .ghint{margin:0;font-size:15px;color:#e6d3c4}
 </style>
-<div class="ov bell" id="bell" aria-live="polite"><h4 class="blk">Ta maison t'attend…</h4><div class="plate"><div class="nplate" id="bellName">toi</div><button class="bbtn" type="button" aria-label="Sonnette" tabindex="-1"></button><span class="ripple"></span><span class="ripple b"></span>
-<svg class="finger" viewBox="0 0 80 170" aria-hidden="true"><rect x="8" y="112" width="64" height="58" rx="8" fill="#F5A9CE"/><rect x="8" y="106" width="64" height="14" rx="6" fill="#FF773D"/><rect x="14" y="58" width="52" height="54" rx="20" fill="#e3a982"/><rect x="28" y="2" width="22" height="76" rx="11" fill="#e3a982"/><rect x="32" y="5" width="14" height="14" rx="6" fill="#F5A9CE"/><path d="M24 74q8 6 16 0M42 76q8 6 16 0" stroke="#b9805f" stroke-width="2" fill="none"/></svg>
-</div><p class="ding">Ding-dong !</p></div>
+<div class="ov bell" id="bell" aria-live="polite"><p class="ding">Ding-dong !</p><div class="plate"><div class="nplate" id="bellName">toi</div><button class="bbtn" type="button" aria-label="Sonnette" tabindex="-1"></button><span class="ripple"></span><span class="ripple b"></span>
+<svg class="finger" viewBox="0 0 200 92" aria-hidden="true"><rect x="74" y="44" width="40" height="15" rx="7.5" fill="#e3a982" stroke="#b9805f" stroke-width="2"/><rect x="78" y="56" width="38" height="14" rx="7" fill="#e3a982" stroke="#b9805f" stroke-width="2"/><rect x="84" y="67" width="34" height="13" rx="6.5" fill="#e3a982" stroke="#b9805f" stroke-width="2"/><rect x="4" y="24" width="104" height="22" rx="11" fill="#e3a982"/><path d="M44 29q-3 6 0 12M72 29q-3 6 0 12" stroke="#b9805f" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="6" y="24.5" width="19" height="10" rx="5" fill="#E0457E"/><rect x="10" y="26.5" width="7" height="2.6" rx="1.3" fill="#fff" opacity=".7"/><rect x="96" y="18" width="62" height="64" rx="24" fill="#e3a982"/><rect x="150" y="8" width="50" height="80" rx="8" fill="#F5A9CE"/><rect x="146" y="6" width="14" height="84" rx="6" fill="#FF773D"/></svg>
+<span class="note" style="left:8px;top:120px;--x:-30px;--r:-20deg" aria-hidden="true">♪</span><span class="note n2" style="right:4px;top:110px;--x:26px;--r:18deg" aria-hidden="true">♫</span>
+</div><h4 class="blk">Ta maison t'attend…</h4></div>
 <div class="ov gift" id="gift"><h4 class="blk" id="gtitle">Un cadeau pour toi</h4><button class="giftbox" id="gbox" type="button" aria-label="Ouvrir le cadeau">
 <svg class="gbase" viewBox="0 0 170 120" aria-hidden="true"><rect x="14" y="10" width="142" height="108" rx="8" fill="#F5A9CE"/><rect x="14" y="10" width="142" height="18" fill="#e9a0c4"/><rect x="72" y="10" width="26" height="108" fill="#FF773D"/></svg>
 <svg class="glid" viewBox="0 0 170 70" aria-hidden="true"><path d="M85 34 C60 0 30 6 46 28 C54 38 76 36 85 34Z" fill="#FF773D"/><path d="M85 34 C110 0 140 6 124 28 C116 38 94 36 85 34Z" fill="#FF773D"/><rect x="4" y="32" width="162" height="34" rx="8" fill="#E0457E"/><rect x="72" y="32" width="26" height="34" fill="#FF773D"/></svg>
@@ -784,18 +800,27 @@ async function ring(){
   await W8(80);b.classList.add('come');await W8(750);b.classList.add('press');snd.ding();await W8(180);b.classList.remove('press');b.classList.add('pressed');
   await W8(60);b.classList.add('press');await W8(1500);b.classList.add('leave');await W8(500);b.className='ov bell';
 }
-function gift(n,title){return new Promise(res=>{
-  const g=$('gift');$('gtitle').textContent=title;$('gnum').textContent=`+${n} clés`;$('ghint').textContent="Touche le cadeau pour l'ouvrir";
+function gift(n,title,big){if(!big)return keyBubble(n,title);return new Promise(res=>{
+  const g=$('gift');$('gtitle').textContent=title;$('gnum').textContent=`+${n} clés`;$('ghint').textContent='';
   g.className='ov gift on drop';let opened=false;
-  const auto=setTimeout(()=>openG(),RM?300:3200);
-  async function openG(){if(opened)return;opened=true;clearTimeout(auto);ac();g.classList.remove('drop');g.classList.add('shake');await W8(900);g.classList.remove('shake');g.classList.add('pop');$('ghint').textContent='';
-    const box=$('gbox').getBoundingClientRect(),to=$('keys').getBoundingClientRect();
-    const ks=Array.from({length:Math.min(n,8)},(_,i)=>{const k=document.createElement('div');k.className='fk';k.innerHTML='<svg viewBox="0 0 24 24" width="34" height="34"><circle cx="8" cy="12" r="5" fill="none" stroke="#e8c46a" stroke-width="3"/><path d="M13 12h9m-3 0v4m-3-4v3" stroke="#e8c46a" stroke-width="3" stroke-linecap="round" fill="none"/></svg>';k.style.left=(box.left+box.width/2-17)+'px';k.style.top=(box.top+30)+'px';document.body.appendChild(k);return k});
-    await W8(60);ks.forEach((k,i)=>{const dx=(i-ks.length/2)*26,dy=-90-(i%3)*30;k.style.transform=`translate(${dx}px,${dy}px) rotate(${i*40}deg)`});
-    await W8(650);ks.forEach((k,i)=>{k.style.transitionDelay=(i*.06)+'s';k.style.transform=`translate(${to.left+to.width/2-(box.left+box.width/2)}px,${to.top-box.top-30}px) scale(.5)`;k.style.opacity='.2'});
-    await W8(1100);ks.forEach(k=>k.remove());keys(n);await W8(500);g.className='ov gift';$('gbox').onclick=null;res()}
+  const auto=setTimeout(()=>openG(),RM?100:650);
+  async function openG(){if(opened)return;opened=true;clearTimeout(auto);ac();g.classList.remove('drop');g.classList.add('pop');snd.chime();
+    await W8(1100);keys(n);g.className='ov gift';$('gbox').onclick=null;res()}
   $('gbox').onclick=openG;
 })}
+function keyBubble(n,title){
+  let kb=$('kbub');if(!kb){kb=document.createElement('div');kb.id='kbub';kb.className='kbub';kb.setAttribute('role','status');document.body.appendChild(kb)}
+  kb.innerHTML=`<b>+${n} <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="8" cy="12" r="5" fill="none" stroke="#FF773D" stroke-width="3"/><path d="M13 12h9m-3 0v4m-3-4v3" stroke="#FF773D" stroke-width="3" stroke-linecap="round" fill="none"/></svg></b><span>${esc(title)}</span>`;
+  kb.classList.remove('on');void kb.offsetWidth;kb.classList.add('on');snd.chime();clearTimeout(keyBubble.t);
+  const kc=$('keys'),to=kc.getBoundingClientRect(),cx=to.left+to.width/2,cy=to.top+to.height/2;
+  const hit=to.width&&document.elementFromPoint(cx,cy);const vis=hit&&kc.contains(hit);
+  setTimeout(()=>{if(vis&&!RM){const fr=kb.getBoundingClientRect();
+    for(let i=0;i<Math.min(n,5);i++){const k=document.createElement('div');k.className='fk sm';k.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="8" cy="12" r="5" fill="none" stroke="#e8c46a" stroke-width="3"/><path d="M13 12h9m-3 0v4m-3-4v3" stroke="#e8c46a" stroke-width="3" stroke-linecap="round" fill="none"/></svg>';
+      const x0=fr.right-44,y0=fr.top+fr.height/2-12;k.style.left=x0+'px';k.style.top=y0+'px';document.body.appendChild(k);
+      setTimeout(()=>{k.style.transform=`translate(${cx-x0-12}px,${cy-y0-12}px) scale(.6)`;k.style.opacity='.2'},40+i*70);setTimeout(()=>k.remove(),800+i*70)}
+    setTimeout(()=>keys(n),700)}else keys(n)},RM?0:450);
+  keyBubble.t=setTimeout(()=>kb.classList.remove('on'),RM?1800:2400);
+  return Promise.resolve()}
 
 function openEntry(){const f=$('nameForm');if(!f.classList.contains('open')){f.classList.add('open');setTimeout(()=>$('nm').focus(),50)}}
 $('go1').onclick=openEntry;
@@ -816,7 +841,7 @@ function tour(){
   if(step===4){$('say').textContent='Et voici tes 20 premières clés. Elles sont à toi. Les pièces sont numérotées dans l\'ordre. Commence par ta Chambre : tout part de là.';b.innerHTML=''}
 }
 $('tourBody').addEventListener('click',e=>{const t=e.target.closest('.choice');if(!t)return;if(t.dataset.s)S.style=t.dataset.s;if(t.dataset.a)S.asst=t.dataset.a;save();tour()});
-async function enter(){S.step='home';save();home();show('s-home');if(!S.claimed.welcome){S.claimed.welcome=1;save();await gift(20,'Tes premières clés, offertes')}}
+async function enter(){S.step='home';save();home();show('s-home');if(!S.claimed.welcome){S.claimed.welcome=1;save();await gift(20,'Tes premières clés, offertes',1)}}
 $('next').onclick=()=>{if(step<4){step++;tour()}else enter()};
 $('skip').onclick=enter;
 $('nameForm').addEventListener('submit',async e=>{e.preventDefault();ac();if(!$('nm').value.trim()){$('nm').focus();return toast('Ton prénom, pour graver ta sonnette')}if(!$('em').checkValidity()||!$('em').value){$('em').focus();return toast('Ton email, pour recevoir ton Coffret MY 2027 ERA')}S.name=$('nm').value.trim().slice(0,24);S.saved=1;S.news=$('nl').checked;S.claimed.coffret=1;save();inscrire(S.name,$('em').value.trim(),S.news);await ring();S.step='tour';save();step=0;tour();show('s-tour')});
@@ -1561,8 +1586,16 @@ async function miShare(){let blob;try{const cv=await miCanvas();blob=await new P
 
 /* ===== Lettre au futur moi ===== */
 const LST=[
-{t:"Où j'en suis",k:'Étape 1'},{t:'Ce que je laisse derrière moi',k:'Étape 2'},{t:'Mes trois engagements',k:'Étape 3'},
-{t:'Comment je me soutiendrai',k:'Étape 4'},{t:'Ce que je veux célébrer',k:'Étape 5'},{t:'Ma signature',k:'Étape 6'}];
+{t:"Où j'en suis",k:'Étape 1'},{t:'Ce que je laisse derrière moi',k:'Étape 2'},{t:'Mes intentions pour 2027',k:'Étape 3'},{t:'Mes trois engagements',k:'Étape 4'},
+{t:'Comment je me soutiendrai',k:'Étape 5'},{t:'Ce que je veux célébrer',k:'Étape 6'},{t:'Ma signature',k:'Étape 7'}];
+const LINT=["Je choisis la douceur envers moi-même","Je m'autorise à essayer, même sans être prête","Je fais passer ma santé avant ma to-do list","J'ose demander de l'aide","Je célèbre chaque petite victoire","Je protège mon temps et mon énergie","Je crois en mes idées","J'apprends à dire non sans me justifier","Je construis mon indépendance financière, pas à pas","Je m'entoure de personnes qui m'élèvent","Je termine ce que je commence","Je prends ma place"];
+const LENGS={'Lancer mon projet':["consacrer 15 minutes par jour à mon projet","choisir une seule idée et la tester d'ici 30 jours","parler de mon projet à 3 personnes ce mois-ci","publier un contenu par semaine","bloquer 2 créneaux fixes par semaine pour mon projet"],
+'Prendre soin de moi':["m'accorder 15 minutes chaque matin","marcher 20 minutes trois fois par semaine","me coucher avant 23 h en semaine","boire un grand verre d'eau au réveil","prendre un vrai moment pour moi chaque dimanche"],
+'Mon argent':["noter mes dépenses une fois par semaine","mettre de côté chaque mois, même une petite somme","faire le tri dans mes abonnements ce mois-ci","me fixer un objectif d'épargne pour 2027","attendre 48 h avant tout achat non prévu"],
+'Ma famille':["garder une soirée sans écran par semaine avec les miens","appeler un proche chaque semaine","partager un vrai repas ensemble chaque jour","passer un moment en tête-à-tête avec chacun des miens chaque mois","dire merci et je t'aime plus souvent"],
+'Ma confiance':["noter chaque soir une chose dont je suis fière","accepter un compliment sans le minimiser","faire une chose qui me fait peur chaque mois","limiter les réseaux à 30 minutes par jour pour arrêter de me comparer","me parler comme je parlerais à ma meilleure amie"],
+'Apprendre':["apprendre une nouvelle chose chaque semaine","lire 10 pages par jour","suivre une formation jusqu'au bout cette année","écouter un podcast inspirant pendant mes trajets","mettre en pratique ce que j'apprends sous 48 h"],
+'Mon organisation':["préparer ma semaine chaque dimanche en 15 minutes","choisir mes 3 priorités chaque matin","ranger 10 minutes chaque soir","regrouper mes tâches pour moins m'éparpiller","faire un bilan à la fin de chaque mois"]};
 const LBACK=['courir après le temps',"m'oublier",'remettre à plus tard','douter de moi','dire oui à tout','me comparer'];
 const LENG={'Lancer mon projet':['consacrer 15 minutes par jour à mon projet','cette idée mérite de voir le jour'],'Prendre soin de moi':["m'accorder 15 minutes chaque matin",'je mérite de commencer ma journée par moi'],'Mon argent':['noter mes dépenses une fois par semaine','je veux choisir où va mon argent'],'Ma famille':['garder une soirée sans écran par semaine avec les miens','ce sont eux qui comptent le plus'],'Ma confiance':['noter chaque soir une chose dont je suis fière','je fais déjà beaucoup, et je veux le voir'],'Apprendre':['apprendre une nouvelle chose chaque semaine','la curiosité me fait avancer'],'Mon organisation':['préparer ma semaine chaque dimanche en 15 minutes','je veux respirer pendant la semaine']};
 const LSUP=["je n'ai pas besoin d'être parfaite pour avancer.",'chaque petit pas compte.',"j'ai déjà traversé plus difficile.",'je fais de mon mieux, et c\'est assez.','je peux ralentir sans abandonner.','je mérite ce que je construis.'];
@@ -1581,23 +1614,24 @@ function lInit(){const le=lS(),a=le.a,mi=(S.mi&&S.mi.v===2&&S.mi.a)||{};
  if(a.s1==null){const w=(mi[1]||{}).t;a.s1=`Aujourd'hui, le ${lToday()}, je me sens ${w?w.trim()+'.':''}`}
  if(a.s5==null)a.s5=mi[28]?mi[28]:'';
  if(a.name==null)a.name=S.name||'';if(a.word==null)a.word=mi[26]||'';
- if(!a.eng)a.eng=lPrio().map(p=>({p,f:'',w:''}));if(!a.back)a.back=[];save()}
-function lCard(){const le=lS();const d=lArrive();return `<button class="tc" type="button" data-lettre="1" style="background:#40271F;color:#FFF3E5"><span class="ico" style="background:#E0457E;color:#FFF3E5">✉</span><span><b>Lettre au futur moi</b><small style="color:#f2dccd">${le.sealed?(d?'Scellée · arrive en '+d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'Scellée et gardée'):'6 étapes, environ 15 minutes'}</small></span><span class="st" style="color:#FF773D">${le.sealed?'Ouvrir':Object.keys(le.a).length>4?'Continuer':'Écrire'}</span></button>`}
+ if(!a.eng)a.eng=lPrio().map(p=>({p,f:'',w:''}));if(!a.back)a.back=[];if(!a.int)a.int=[];save()}
+function lCard(){const le=lS();const d=lArrive();return `<button class="tc" type="button" data-lettre="1" style="background:#40271F;color:#FFF3E5"><span class="ico" style="background:#E0457E;color:#FFF3E5">✉</span><span><b>Lettre au futur moi</b><small style="color:#f2dccd">${le.sealed?(d?'Scellée · arrive en '+d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'Scellée et gardée'):'7 étapes, environ 15 minutes'}</small></span><span class="st" style="color:#FF773D">${le.sealed?'Ouvrir':Object.keys(le.a).length>4?'Continuer':'Écrire'}</span></button>`}
 function lOpen(){lInit();LV=lS().sealed?{v:'sealed'}:{v:'step',i:0};$('le').classList.add('on');lDraw()}
 function lClose(){$('le').classList.remove('on');if($('s-room').classList.contains('on'))roomView(curRoom)}
-$('leX').onclick=()=>{if(LV.v==='step'&&LV.i>0){LV.i--;lDraw()}else if(LV.v==='prev'){LV={v:'step',i:5};lDraw()}else lClose()};
-function lHead(){const n=LV.v==='step'?LV.i+1:LV.v==='prev'?7:8;$('leBar').style.width=Math.round(100*Math.min(n,7)/7)+'%';$('lePg').textContent=LV.v==='step'?`Étape ${LV.i+1} sur 6 · environ ${Math.max(2,(6-LV.i)*2)} min`:LV.v==='prev'?'Relis ta lettre, puis choisis quand la recevoir':'Ta lettre est scellée';$('leX').textContent=(LV.v==='step'&&LV.i>0)||LV.v==='prev'?'← Précédent':'← Maison'}
+$('leX').onclick=()=>{if(LV.v==='step'&&LV.i>0){LV.i--;lDraw()}else if(LV.v==='prev'){LV={v:'step',i:6};lDraw()}else lClose()};
+function lHead(){const n=LV.v==='step'?LV.i+1:LV.v==='prev'?8:9;$('leBar').style.width=Math.round(100*Math.min(n,8)/8)+'%';$('lePg').textContent=LV.v==='step'?`Étape ${LV.i+1} sur 7 · environ ${Math.max(2,(7-LV.i)*2)} min`:LV.v==='prev'?'Relis ta lettre, puis choisis quand la recevoir':'Ta lettre est scellée';$('leX').textContent=(LV.v==='step'&&LV.i>0)||LV.v==='prev'?'← Précédent':'← Maison'}
 function lChips(list,sel,attr){return `<div class="mop">${list.map((o,i)=>`<button type="button" ${attr}="${i}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('')}</div>`}
 function lDraw(){lHead();const B=$('leB'),F=$('leF'),a=lS().a;B.scrollTop=0;
  if(LV.v==='step'){const s=LST[LV.i];let h=`<p class="k">${s.k}</p><h3>${esc(s.t)}</h3>`;
   if(LV.i===0)h+=`<p class="hint">Commence par un état des lieux, sans te juger.</p><p class="lpre">Chère moi de ${esc(lMonth())},</p><textarea data-f="s1" maxlength="500">${esc(a.s1||'')}</textarea>`;
   if(LV.i===1)h+=`<p class="hint">Touche ce que tu ne veux plus vivre, puis complète si tu veux.</p>${lChips(LBACK,a.back,'data-bk')}<p class="lpre" style="margin-top:14px">Je te promets de ne plus…</p><textarea data-f="s2" maxlength="400" placeholder="…m'excuser d'exister, attendre le bon moment…">${esc(a.s2||'')}</textarea>`;
-  if(LV.i===2)h+=`<p class="hint">Un engagement par priorité. Petit, concret, mesurable : 15 minutes valent mieux que « tout changer ».</p>${a.eng.map((e,i)=>{const ex=LENG[e.p]||LENG['Prendre soin de moi'];return `<div class="leng"><b>${i+1}. ${esc(e.p)}</b><label class="mlbl">Je m'engage à…</label><input type="text" data-e="${i}" data-ef="f" maxlength="120" value="${esc(e.f)}" placeholder="${esc(ex[0])}"><label class="mlbl">parce que…</label><input type="text" data-e="${i}" data-ef="w" maxlength="120" value="${esc(e.w)}" placeholder="${esc(ex[1])}">${e.f?'':`<button type="button" class="btn ghost" data-ex="${i}" style="padding-left:0">Prendre l'exemple</button>`}</div>`}).join('')}`;
-  if(LV.i===3){const L=LSUP;
+  if(LV.i===2)h+=`<p class="hint">Choisis jusqu'à 3 intentions. Elles donnent le ton à ta lettre : comment tu veux vivre cette année.</p><div class="mop col">${LINT.map((o,i)=>`<button type="button" data-in="${i}" aria-pressed="${a.int.includes(o)}">${esc(o)}</button>`).join('')}</div><p class="lcnt">${a.int.length} sur 3</p>`;
+  if(LV.i===3)h+=`<p class="hint">Un engagement par priorité. Petit, concret, mesurable : 15 minutes valent mieux que « tout changer ». Touche une idée ou écris la tienne.</p>${a.eng.map((e,i)=>{const ex=LENG[e.p]||LENG['Prendre soin de moi'],sg=LENGS[e.p]||LENGS['Prendre soin de moi'];return `<div class="leng"><b>${i+1}. ${esc(e.p)}</b><label class="mlbl" for="le${i}">Je m'engage à…</label><input type="text" id="le${i}" data-e="${i}" data-ef="f" maxlength="120" value="${esc(e.f)}" placeholder="${esc(ex[0])}"><div class="mop lsg">${sg.map((t,j)=>`<button type="button" data-sg="${i}:${j}" aria-pressed="${e.f===t}">${esc(t)}</button>`).join('')}</div><label class="mlbl" for="lw${i}">parce que…</label><input type="text" id="lw${i}" data-e="${i}" data-ef="w" maxlength="120" value="${esc(e.w)}" placeholder="${esc(ex[1])}"></div>`}).join('')}`;
+  if(LV.i===4){const L=LSUP;
    h+=`<p class="hint">Quand ce sera difficile, je me rappellerai que…</p><div class="mop col">${L.map((p,i)=>`<button type="button" data-sp="${i}" aria-pressed="${a.s4===p}">${esc(p)}</button>`).join('')}</div><label class="mlbl">Ou avec mes mots</label><input type="text" data-f="s4" maxlength="140" value="${esc(L.includes(a.s4)?'':a.s4||'')}" placeholder="je n'ai pas besoin d'être parfaite pour avancer">`;LV.ph=L}
-  if(LV.i===4)h+=`<p class="hint">Imagine-toi le 31 décembre 2027. Qu'est-ce qui te rendrait fière ?</p><p class="lpre">Le 31 décembre 2027, je veux pouvoir te dire…</p><textarea data-f="s5" maxlength="400" placeholder="…que j'ai osé, que j'ai lancé, que j'ai pris soin de moi.">${esc(a.s5||'')}</textarea>`;
-  if(LV.i===5)h+=`<p class="hint">Signe ta lettre, comme une promesse.</p><label class="mlbl">Mon prénom</label><input type="text" data-f="name" maxlength="24" value="${esc(a.name||'')}"><label class="mlbl">Mon mot de l'année</label><input type="text" data-f="word" maxlength="16" value="${esc(a.word||'')}" placeholder="audace, douceur, élan…"><p class="hint" style="margin-top:12px">Date : ${esc(lToday())}</p>`;
-  B.innerHTML=h;F.innerHTML=`<button class="btn ghost" type="button" data-lg="${LV.i?'prev':'close'}">${LV.i?'Précédent':'Plus tard'}</button><button class="btn" type="button" data-lg="next">${LV.i<5?'Suivant':'Voir ma lettre'}</button>`;
+  if(LV.i===5)h+=`<p class="hint">Imagine-toi le 31 décembre 2027. Qu'est-ce qui te rendrait fière ?</p><p class="lpre">Le 31 décembre 2027, je veux pouvoir te dire…</p><textarea data-f="s5" maxlength="400" placeholder="…que j'ai osé, que j'ai lancé, que j'ai pris soin de moi.">${esc(a.s5||'')}</textarea>`;
+  if(LV.i===6)h+=`<p class="hint">Signe ta lettre, comme une promesse.</p><label class="mlbl">Mon prénom</label><input type="text" data-f="name" maxlength="24" value="${esc(a.name||'')}"><label class="mlbl">Mon mot de l'année</label><input type="text" data-f="word" maxlength="16" value="${esc(a.word||'')}" placeholder="audace, douceur, élan…"><p class="hint" style="margin-top:12px">Date : ${esc(lToday())}</p>`;
+  B.innerHTML=h;F.innerHTML=`<button class="btn ghost" type="button" data-lg="${LV.i?'prev':'close'}">${LV.i?'Précédent':'Plus tard'}</button><button class="btn" type="button" data-lg="next">${LV.i<6?'Suivant':'Voir ma lettre'}</button>`;
   B.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{a[el.dataset.f]=el.value;if(el.dataset.f==='s4')B.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed','false'));save()}));
   B.querySelectorAll('[data-e]').forEach(el=>el.addEventListener('input',()=>{a.eng[+el.dataset.e][el.dataset.ef]=el.value;save()}));return}
  if(LV.v==='prev'){B.innerHTML=`<p class="k">Ta lettre</p><h3>Relis-toi avec douceur</h3>${lPaper()}<p class="k" style="margin-top:18px">Quand veux-tu la recevoir ?</p><div class="mop col">${LDEL.map(([t,m])=>`<button type="button" data-dl="${m}" aria-pressed="${lS().del===m}">${esc(t[0].toUpperCase()+t.slice(1))}</button>`).join('')}</div><p class="hint" style="margin-top:12px">Ta lettre est conservée uniquement pour te l'envoyer à la date choisie. Personne d'autre ne la lit.</p>`;
@@ -1611,11 +1645,12 @@ function lDraw(){lHead();const B=$('leB'),F=$('leF'),a=lS().a;B.scrollTop=0;
   F.innerHTML=`<button class="btn ghost" type="button" data-lg="sealedv">Retour</button>`}
 }
 function lPaper(){const a=lS().a,P=LPAP[lDA()],eng=a.eng.filter(e=>e.f.trim());const back=[...a.back,a.s2&&a.s2.trim()].filter(Boolean);
- return `<div class="lpap" style="background:${P.p};color:${P.i};--la:${P.a};--ll:${P.l}"><p class="lh">Chère moi de ${esc(lMonth())},</p><p>${esc(a.s1||'')}</p>${back.length?`<p>Je te promets de ne plus ${esc(lJoin(back).replace(/^ne plus /,''))}.</p>`:''}${eng.length?`<p>Je m'engage :</p><ul>${eng.map(e=>`<li>à ${esc(e.f.replace(/^à /,''))}${e.w.trim()?', parce que '+esc(e.w.replace(/^parce que /,'')):''}.</li>`).join('')}</ul>`:''}${a.s4?`<p>Quand ce sera difficile, je me rappellerai que ${esc(a.s4.replace(/^que /,''))}</p>`:''}${a.s5?`<p>Le 31 décembre 2027, je veux pouvoir te dire ${esc(a.s5)}</p>`:''}<p class="lsig">${esc(a.name||nm())}${a.word?`<span>${esc(a.word)}</span>`:''}</p><p class="ldt">${esc(lToday())}</p><div class="llogo">${lLogoHtml(P.p)}</div></div>`}
+ return `<div class="lpap" style="background:${P.p};color:${P.i};--la:${P.a};--ll:${P.l}"><p class="lh">Chère moi de ${esc(lMonth())},</p><p>${esc(a.s1||'')}</p>${(a.int||[]).length?`<p>Cette année, j'ai choisi mes intentions :</p><ul>${a.int.map(t=>`<li>${esc(t)}.</li>`).join('')}</ul>`:''}${back.length?`<p>Je te promets de ne plus ${esc(lJoin(back).replace(/^ne plus /,''))}.</p>`:''}${eng.length?`<p>Je m'engage :</p><ul>${eng.map(e=>`<li>à ${esc(e.f.replace(/^à /,''))}${e.w.trim()?', parce que '+esc(e.w.replace(/^parce que /,'')):''}.</li>`).join('')}</ul>`:''}${a.s4?`<p>Quand ce sera difficile, je me rappellerai que ${esc(a.s4.replace(/^que /,''))}</p>`:''}${a.s5?`<p>Le 31 décembre 2027, je veux pouvoir te dire ${esc(a.s5)}</p>`:''}<p class="lsig">${esc(a.name||nm())}${a.word?`<span>${esc(a.word)}</span>`:''}</p><p class="ldt">${esc(lToday())}</p><div class="llogo">${lLogoHtml(P.p)}</div></div>`}
 function lLogoHtml(bg){return `<div style="position:relative;display:inline-block;padding-top:9px;line-height:normal"><span style="font-family:'Archivo Black',sans-serif;font-size:34px;color:#40271F">ERA</span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF773D;margin-left:2px"></span><span style="position:absolute;left:-9px;top:0;font-family:Yellowtail,cursive;font-size:25px;color:#E0457E;-webkit-text-stroke:3px ${bg};paint-order:stroke fill;transform:rotate(-9deg)">her</span></div>`}
 $('leB').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const a=lS().a;
  if(b.dataset.bk!=null){const o=LBACK[+b.dataset.bk];a.back=a.back.includes(o)?a.back.filter(x=>x!==o):a.back.concat(o);save();return lDraw()}
- if(b.dataset.ex!=null){const i=+b.dataset.ex,ex=LENG[a.eng[i].p]||LENG['Prendre soin de moi'];a.eng[i].f=ex[0];a.eng[i].w=ex[1];save();return lDraw()}
+ if(b.dataset.in!=null){const o=LINT[+b.dataset.in];if(a.int.includes(o))a.int=a.int.filter(x=>x!==o);else if(a.int.length<3)a.int=a.int.concat(o);else{toast('3 intentions maximum : retire-en une pour changer');return}save();const sc=$('leB').scrollTop;lDraw();$('leB').scrollTop=sc;return}
+ if(b.dataset.sg!=null){const [i,j]=b.dataset.sg.split(':').map(Number),e=a.eng[i],sg=LENGS[e.p]||LENGS['Prendre soin de moi'];e.f=sg[j];save();const sc=$('leB').scrollTop;lDraw();$('leB').scrollTop=sc;return}
  if(b.dataset.sp!=null){a.s4=LV.ph[+b.dataset.sp];save();return lDraw()}
  if(b.dataset.dl!=null){lS().del=+b.dataset.dl;save();return lDraw()}
  const x=b.dataset.lx;if(!x)return;
@@ -1624,7 +1659,7 @@ $('leB').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(x==='dl')return lDownload();
  if(x==='reset'){toast('Page The 2027 Reset : à venir');return}
  if(x==='proud'){toast('Bravo. Prends un instant pour le savourer.');return}
- if(x==='adjust'){LV={v:'step',i:2};lS().sealed=0;save();return lDraw()}
+ if(x==='adjust'){LV={v:'step',i:3};lS().sealed=0;save();return lDraw()}
  if(x==='new'){S.le={a:{},del:null,sealed:0,ts:0};save();lInit();LV={v:'step',i:0};return lDraw()}
 });
 $('leF').addEventListener('click',async e=>{const b=e.target.closest('[data-lg]');if(!b)return;const g=b.dataset.lg;
@@ -1632,8 +1667,8 @@ $('leF').addEventListener('click',async e=>{const b=e.target.closest('[data-lg]'
  if(g==='prev'){LV.i--;return lDraw()}
  if(g==='edit'){LV={v:'step',i:0};return lDraw()}
  if(g==='sealedv'){LV={v:'sealed'};return lDraw()}
- if(g==='next'){if(LV.i===2&&!lS().a.eng.some(x=>x.f.trim())){toast('Écris au moins un engagement, ou prends un exemple');return}
-  if(LV.i<5){LV.i++;return lDraw()}LV={v:'prev'};return lDraw()}
+ if(g==='next'){if(LV.i===3&&!lS().a.eng.some(x=>x.f.trim())){toast('Écris au moins un engagement, ou touche une idée');return}
+  if(LV.i<6){LV.i++;return lDraw()}LV={v:'prev'};return lDraw()}
  if(g==='seal'){const le=lS();if(le.del==null){toast('Choisis quand recevoir ta lettre');return}le.sealed=1;le.ts=Date.now();save();LV={v:'sealed'};lDraw();
   const s=$('leB').querySelector('.lseal');if(s&&!RM){s.classList.add('stamp')}
   if(!S.claimed.lettre){S.claimed.lettre=1;save();setTimeout(()=>gift(5,'Trophée : Lettre scellée'),RM?100:900)}}
@@ -1645,7 +1680,7 @@ async function lDownload(){const a=lS().a,P=LPAP[lDA()],W=1240,H=1754,cv=documen
  x.font="italic 800 58px Fraunces";x.fillText(`Chère moi de ${lMonth()},`,M,y);y+=90;
  const para=t=>{x.font="600 44px Caveat";miWrap(x,t,TW).forEach(l=>{if(y<H-330){x.fillText(l,M,y);y+=56}});y+=22};
  const back=[...a.back,a.s2&&a.s2.trim()].filter(Boolean);
- para(a.s1||'');if(back.length)para('Je te promets de ne plus '+lJoin(back)+'.');
+ para(a.s1||'');if((a.int||[]).length)para('Cette année, j\'ai choisi mes intentions : '+a.int.map(t=>t.charAt(0).toLowerCase()+t.slice(1)).join(' ; ')+'.');if(back.length)para('Je te promets de ne plus '+lJoin(back)+'.');
  a.eng.filter(e=>e.f.trim()).forEach(e=>para('• Je m\'engage à '+e.f.replace(/^à /,'')+(e.w.trim()?', parce que '+e.w.replace(/^parce que /,''):'')+'.'));
  if(a.s4)para('Quand ce sera difficile, je me rappellerai que '+a.s4.replace(/^que /,''));if(a.s5)para('Le 31 décembre 2027, je veux pouvoir te dire '+a.s5);
  x.textAlign='right';x.font="64px Yellowtail";x.fillStyle=P.a;x.fillText((a.name||nm())+(a.word?' · '+a.word:''),W-M,H-300);
