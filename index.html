@@ -328,7 +328,9 @@ button{cursor:pointer}
 .roof,.ground{display:block;width:100%;height:auto}
 .wpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 16px}
 .wpc{border:0;padding:0;background:transparent;text-align:left;display:flex;flex-direction:column;gap:6px}
-.wpc svg{width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 3px #40271F}
+.wpc svg,.wpc img{width:100%;height:auto;aspect-ratio:180/390;border-radius:18px;box-shadow:0 0 0 3px #40271F;background:#fde3ef}
+.afnav{display:flex;align-items:center;justify-content:center;gap:10px}.afnav>button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:20px;font-weight:700;color:inherit}
+.lnk{border:0;background:none;padding:4px;font:inherit;font-weight:700;text-decoration:underline;color:inherit;min-height:32px}
 .wpc span{display:flex;justify-content:space-between;gap:6px;font-size:14px}.wpc em{font-style:normal;font-weight:700;white-space:nowrap;color:#B4471A}
 .wpbig{display:flex;justify-content:center;margin:8px 0}.wpbig svg{width:min(220px,60vw);height:auto;border-radius:24px;box-shadow:0 0 0 4px #40271F}
 
@@ -526,7 +528,7 @@ button{cursor:pointer}
 .nav button{min-height:52px;border:0;background:transparent;color:#d9c3b5;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
 .nav button svg{width:22px;height:22px}
 .nav button[aria-current=page]{color:var(--ora)}
-.sheet{position:fixed;inset:0;background:rgba(31,18,14,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{position:fixed;inset:0;background:rgba(31,18,14,.55);display:none;align-items:flex-end;justify-content:center;z-index:28}
 .sheet.on{display:flex}
 .panel{width:100%;max-width:520px;max-height:86%;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px 28px;animation:up .28s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -877,7 +879,7 @@ profil:()=>`<h3 class="blk" id="ph">Mon profil</h3><p class="sub">${esc(S.name||
 
 const rbg={studio:'#fbd3e6',biblio:'#dfe2c4',salon:'#ffd9c6',dressing:'#fde3ef',cstudio:'#e6f1ee'};
 const content={
-studio:{t:'La Chambre',d:'Rêve, découvre-toi, projette-toi.',tabs:{Apprendre:[['Le vision board en 15 min','Méthode pas à pas','5 min de lecture'],['Choisir ses images','Ce qui marche, ce qui inspire','Vidéo 3 min']],Agir:[['Le Miroir d\'HERA','','step:1:miroir'],['Mon fond d\'écran','','step:2:atelier'],['Mon Carnet d\'ambitions','','step:3:carnet'],['Ma Lettre au futur moi','','step:4:lettre'],['Mon vision board 2027','Images choisies','prog:2:6'],['Ma lettre d\'engagement','Brouillon enregistré','prog:1:3']],Outils:[['Vision board 2027','Éditeur avec modèles','Ouvrir'],['Crée ton fond d\'écran','Fonds, stickers, phrases, ta photo','atelier']],Ressources:[['Fonds d\'écran 2027','Téléphone et ordinateur','12 visuels'],['Affirmations','Rétro, glam, minimaliste','30 cartes'],['Vision board Pink Glam','Modèle premium','key:vbglam:5'],['Fonds d\'écran Dolce Vita','Collection premium','key:wpdolce:4']]}},
+studio:{t:'La Chambre',d:'Rêve, découvre-toi, projette-toi.',tabs:{Apprendre:[['Le vision board en 15 min','Méthode pas à pas','5 min de lecture'],['Choisir ses images','Ce qui marche, ce qui inspire','Vidéo 3 min']],Agir:[['Le Miroir d\'HERA','','step:1:miroir'],['Mon fond d\'écran','','step:2:atelier'],['Mon Carnet d\'ambitions','','step:3:carnet'],['Ma Lettre au futur moi','','step:4:lettre'],['Mon vision board 2027','Images choisies','prog:2:6'],['Ma lettre d\'engagement','Brouillon enregistré','prog:1:3']],Outils:[['Vision board 2027','Éditeur avec modèles','Ouvrir'],['Crée ton fond d\'écran','Fonds, stickers, phrases, ta photo','atelier']],Ressources:[['Fonds d\'écran 2027','Téléphone et ordinateur · 12 visuels','gal:2027'],['Affirmations','Rétro, glam, minimaliste · 30 cartes','affirm'],['Vision board Pink Glam','Modèle premium','key:vbglam:5'],['Fonds d\'écran Dolce Vita','Collection premium','key:wpdolce:4']]}},
 biblio:{t:'La Bibliothèque',d:'Guides, planners et Le Radar.',tabs:{Apprendre:[['Bien utiliser son planner','Routine du dimanche','4 min'],['Le budget en 3 enveloppes','Les bases, sans jargon','6 min']],Agir:[['Choisis ton premier guide','Selon ton profil','2 min'],['Planifie ta semaine','La routine du dimanche','10 min'],['Lis Le Radar du mois','Ce qui change pour toi','5 min']],Outils:[['Planner 2027','Agenda + bilans','12,90 €'],['Money Planner','Budget et objectifs','14,90 €'],['CEO Planner','Pour ton activité','19,90 €']],Ressources:[['New Chapter','Repartir sur de bonnes bases','9,90 €'],['Vision Collection','Pack de visuels','7,90 €'],['Mes achats','Retrouve tes fichiers ici','0']]}},
 dressing:{t:'Le Dressing',d:'UGC & influence : des vidéos pour les marques.',tabs:{Apprendre:[['Le métier en 10 min','Fiche métier réaliste','10 min'],['Les 6 structures qui marchent','Problème-solution, avant/après…','5 min'],['Lumière, son, cadre','Tourner avec ton téléphone','Vidéo 3 min']],Agir:[['Jour 1 · Liste 10 produits que tu utilises vraiment','Livrable : ta liste','5 min'],['Jour 2 · Choisis tes 2 niches','Livrable : tes 2 niches','5 min'],['Jour 3 · Repère 5 accroches qui t\'arrêtent','Livrable : 5 accroches','15 min'],['Jour 7 · Prépare ta première vidéo','Livrable : un storyboard et un script','studiomission'],['Parcours 30 jours','Vers ton premier contrat','prog:0:30'],['Construis ton portfolio','6 vidéos','prog:0:6']],Outils:[['Studio de scripts IA','Vois ta vidéo avant de la tourner','studioia'],['Quelle accroche arrête le scroll ?','Mini-jeu · 5 questions','quizia'],['Simulateur de tarifs','Vidéo, pack, droits','Bientôt']],Ressources:[['Kit Métier UGC complet','Fiche, parcours, modèles','PDF'],['24 accroches qui marchent','Classées par objectif','Liste'],['Messages aux marques','Prospection et relance','Modèles']]}},
 cstudio:{t:'Le Studio',d:'Crée ton avatar IA et tes visuels.',tabs:{Apprendre:[['À quoi sert un avatar IA','Visuels, tutos, miniatures, vie privée','4 min'],['Ce qu\'on peut faire, et ce qu\'on ne fait pas','Les règles éthiques','3 min'],['La mention « images virtuelles »','Quand et comment l\'afficher','2 min']],Agir:[['Mission 1 · Prends tes 3 selfies de référence','Face, trois quarts, mi-corps, lumière du jour','avselfies'],['Mission 2 · Crée ta fiche personnage','Le message qui garde ton visage identique','avfiche'],['Mission 3 · Génère tes 10 premières images','Face caméra, mains + produit, unboxing…','prog:0:10']],Outils:[['Générateur de prompts d\'images','Plan, niche, décor, ambiance','avgen'],['Pack de prompts prêts à l\'emploi','20 plans types','Modèle']],Ressources:[['Checklist qualité','5 doigts, aucun texte bizarre, aucune marque','Liste'],['Bibliothèque de décors','Cosy, bohème, minimaliste, cuisine, salle de bain','5 décors'],['Les règles éthiques','Ton visage uniquement, pas de faux avis','À lire']]}},
@@ -898,7 +900,9 @@ function roomView(id){if(id==='hall')content.hall=hallContent();const c=content[
     if(it[2]==='avgen'||it[2]==='avfiche'||it[2]==='avselfies')return `<button class="tc" type="button" data-av="${it[2]}"><span class="ico" style="background:${it[2]==='avgen'?'#FF773D':'#a9ad7c'}">${it[2]==='avgen'?'✦':i+1}</span><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span><span class="st" style="color:#E0457E">${it[2]==='avgen'?'Ouvrir':it[2]==='avfiche'?'Créer':'Voir'}</span></button>`;
     if(it[2]==='quizia')return `<button class="tc" type="button" data-qz="1"><span class="ico" style="background:#e8c46a">?</span><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span><span class="st">${S.qz&&S.qz.best!=null?S.qz.best+'/5':'Jouer'}</span></button>`;
     if(it[2]==='atelier')return `<button class="tc" type="button" data-atelier="1" style="background:#40271F;color:#FFF3E5"><span class="ico" style="background:#F5A9CE">✦</span><span><b>${esc(it[0])}</b><small style="color:#f2dccd">${esc(it[1])}</small></span><span class="st" style="color:#FF773D">Créer</span></button>`;
-    if(kk){const own=S.owned[kk[1]];return `<button class="tc${own?' done':''}" type="button" data-buy="${kk[1]}" data-cost="${kk[2]}" data-label="${esc(it[0])}"><span class="ico" style="background:#e8c46a">${KEYI}</span><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span><span class="st">${own?'✓ Débloqué':kk[2]+' clés'}</span></button>`}
+    if(String(it[2]).startsWith('gal:'))return `<button class="tc" type="button" data-gal="${it[2].slice(4)}" data-gt="${esc(it[0])}"><span class="ico" style="background:#F5A9CE">✦</span><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span><span class="st" style="color:#E0457E">Choisir</span></button>`;
+    if(it[2]==='affirm')return `<button class="tc" type="button" data-aff="1"><span class="ico" style="background:#FF773D">❝</span><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span><span class="st" style="color:#E0457E">Choisir</span></button>`;
+    if(kk){const own=S.owned[kk[1]];if(own&&KGAL[kk[1]])return `<button class="tc done" type="button" data-kgal="${kk[1]}"><span class="ico" style="background:#e8c46a">${KEYI}</span><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span><span class="st" style="color:#E0457E">Ouvrir</span></button>`;return `<button class="tc${own?' done':''}" type="button" data-buy="${kk[1]}" data-cost="${kk[2]}" data-label="${esc(it[0])}"><span class="ico" style="background:#e8c46a">${KEYI}</span><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span><span class="st">${own?'✓ Débloqué':kk[2]+' clés'}</span></button>`}
     const right=pr?`<span class="st" style="min-width:90px"><span class="bar"><i style="width:${Math.round(100*(+pr[1])/(+pr[2]))}%"></i></span>${pr[1]} / ${pr[2]}</span>`:`<span class="st">${done?'✓ Fait':esc(it[2])}</span>`;
     return `<button class="tc${done?' done':''}" type="button" data-k="${key}"><span class="ico" style="background:${['#F5A9CE','#FF773D','#e8c46a','#a9ad7c'][i%4]}">${i+1}</span><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span>${right}</button>`}).join('');
   const intro=id==='studio'&&curTab==='Agir'?`<p class="pintro">${chDone()?'Bravo, ton parcours de départ est terminé. Ton reflet t\'attend à l\'Entrée.':'Ton parcours de départ, dans l\'ordre. Chaque étape nourrit la suivante.'}</p>`:'';
@@ -914,7 +918,10 @@ $('s-room').addEventListener('click',e=>{
     buy(id,x.c,x.n,()=>{keyShop();if(x.wp)showWp(x.wp);if(decos.some(d=>d.id===id))home()});return}
   const t=e.target.closest('[data-t]');if(t){curTab=t.dataset.t;roomView(curRoom);return}
   const cf=e.target.closest('[data-cof]');if(cf){coffretForm();return}
-  const by=e.target.closest('[data-buy]');if(by){buy(by.dataset.buy,+by.dataset.cost,by.dataset.label,()=>roomView(curRoom));return}
+  const by=e.target.closest('[data-buy]');if(by){buy(by.dataset.buy,+by.dataset.cost,by.dataset.label,()=>{roomView(curRoom);if(KGAL[by.dataset.buy])KGAL[by.dataset.buy]()});return}
+  const gl=e.target.closest('[data-gal]');if(gl){wpGallery(gl.dataset.gal,gl.dataset.gt,'Touche un fond pour le voir en grand, au format téléphone ou ordinateur.');return}
+  const kg=e.target.closest('[data-kgal]');if(kg){KGAL[kg.dataset.kgal]();return}
+  if(e.target.closest('[data-aff]')){affGallery();return}
   if(e.target.closest('[data-atelier]')){atelier();return}
   if(e.target.closest('[data-miroir]')){miOpen();return}
   if(e.target.closest('[data-lettre]')){lOpen();return}
@@ -1237,7 +1244,7 @@ function keyShop(){curRoom='shop';const it=SHOP[shopTab];
   `<div class="tp">${it.map((x,i)=>`<button class="tc${S.owned[x.id]?' done':''}" type="button" ${x.soon?'data-soon="1"':`data-sb="${x.id}"`}><span class="ico" style="background:${['#F5A9CE','#FF773D','#e8c46a','#a9ad7c'][i%4]}">${KEYI}</span><span><b>${esc(x.n)}</b><small>${esc(x.d)}</small></span><span class="st">${S.owned[x.id]?'✓ Débloqué':x.soon?esc(x.soon):x.c+' clés'}</span></button>`).join('')}${shopTab==='Objets HER ERA'?'<p class="tiny">Tes clés te donneront des réductions sur les objets de la boutique, dès son ouverture.</p>':''}</div>`}`;
   show('s-room');
 }
-function showWp(k){sheet(`<h3 class="blk" id="ph">${WP[k].n}</h3><div class="wpbig">${wpSvg(k)}</div><p class="tiny">Dans la version finale, le fond d'écran se télécharge en haute définition pour ton téléphone.</p><div class="prow"><button class="btn ghost" type="button" data-act="close">Fermer</button></div>`)}
+function showWp(k){wpOpen(k)}
 $('keys').setAttribute('role','button');$('keys').tabIndex=0;$('keys').style.cursor='pointer';
 $('keys').addEventListener('click',()=>{if(S.step==='home'){close();keyShop()}});
 
@@ -1320,7 +1327,35 @@ addEventListener('resize',()=>{if($('at').classList.contains('on'))fit()});
 try{new ResizeObserver(()=>{if($('at').classList.contains('on'))fit()}).observe($('stage'))}catch(e){}
 $('atBack').onclick=()=>$('at').classList.remove('on');
 $('atLock').onclick=()=>{A.lock=!A.lock;$('atLock').classList.toggle('on2',A.lock);$('atLock').setAttribute('aria-pressed',A.lock);A.sel=null;drawWp()};
-$('atSave').onclick=()=>{try{localStorage.setItem('herera-wall',JSON.stringify({da:A.da,bg:A.bg,items:A.items}))}catch(e){try{localStorage.setItem('herera-wall',JSON.stringify({da:A.da,bg:A.bg,items:A.items.map(i=>Object.assign({},i,{photo:null}))}))}catch(x){}}toast('Fond d\'écran enregistré · téléchargement HD dans la version finale')};
+$('atSave').onclick=()=>{try{localStorage.setItem('herera-wall',JSON.stringify({da:A.da,bg:A.bg,items:A.items}))}catch(e){try{localStorage.setItem('herera-wall',JSON.stringify({da:A.da,bg:A.bg,items:A.items.map(i=>Object.assign({},i,{photo:null}))}))}catch(x){}}atExport()};
+function loadH2C(){return window.html2canvas?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='js/html2canvas.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+async function wpRender(src,W,H,scale,bg){await loadH2C();try{await document.fonts.ready}catch(e){}
+ const box=document.createElement('div');box.style.cssText=`position:fixed;left:-${W+200}px;top:0;width:${W}px;height:${H}px;overflow:hidden;pointer-events:none`;
+ const c=src.cloneNode(true);c.removeAttribute('id');c.style.transform='none';c.style.left='0';c.style.top='0';c.classList.remove('locked');
+ c.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));c.querySelectorAll('.lck').forEach(e=>e.remove());
+ const bgCss=bg||src.style.background;c.style.background='transparent';
+ box.appendChild(c);document.body.appendChild(box);
+ try{const fg=await html2canvas(c,{scale,backgroundColor:null,useCORS:true,logging:false,width:W,height:H});
+  const out=document.createElement('canvas');out.width=W*scale;out.height=H*scale;const x=out.getContext('2d');
+  await paintBg(x,bgCss,W*scale,H*scale,scale);x.drawImage(fg,0,0,out.width,out.height);return out}finally{box.remove()}}
+function cssSplit(t){const r=[];let d=0,cur='';for(const ch of t){if(ch==='(')d++;if(ch===')')d--;if(ch===','&&d===0){r.push(cur.trim());cur=''}else cur+=ch}if(cur.trim())r.push(cur.trim());return r}
+async function paintBg(x,bg,W,H,k){const L=cssSplit(bg||'#FFF3E5').reverse();
+ for(const l of L){
+  if(/^(#|rgb)/.test(l)){x.fillStyle=l;x.fillRect(0,0,W,H);continue}
+  let m=l.match(/^repeating-linear-gradient\(90deg,(.*)\)$/);
+  if(m){const st=cssSplit(m[1]).map(z=>{const q=z.match(/^(.*?)\s+(-?[\d.]+)(?:px)?(?:\s+([\d.]+)px)?$/);return {c:q[1],a:+q[2],b:q[3]!=null?+q[3]:null}});
+   const per=Math.max(...st.map(z=>z.b!=null?z.b:z.a));for(let x0=0;x0<W/k;x0+=per)st.forEach((z,i)=>{if(z.c==='transparent')return;const a=z.a,b=z.b!=null?z.b:(st[i+1]?st[i+1].a:per);x.fillStyle=z.c;x.fillRect((x0+a)*k,0,(b-a)*k,H)});continue}
+  m=l.match(/^radial-gradient\(circle,\s*(\S+)\s+([\d.]+)px,\s*transparent\s+([\d.]+)px\)\s+([\d.]+)(?:px)?\s+([\d.]+)(?:px)?\s*\/\s*([\d.]+)px\s+([\d.]+)px$/);
+  if(m){const [,c,r,r2,ox,oy,tw,th]=m;x.fillStyle=c;const R=((+r)+(+r2))/2;for(let yy=+oy-+th;yy<H/k+(+th);yy+=+th)for(let xx=+ox-+tw;xx<W/k+(+tw);xx+=+tw){x.beginPath();x.arc((xx+tw/2)*k,(yy+th/2)*k,R*k,0,Math.PI*2);x.fill()}continue}
+  m=l.match(/^url\(["']?(.*?)["']?\)/);
+  if(m){try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=m[1]});const t=document.createElement('canvas');t.width=im.width*k;t.height=im.height*k;t.getContext('2d').drawImage(im,0,0,t.width,t.height);x.fillStyle=x.createPattern(t,'repeat');x.fillRect(0,0,W,H)}catch(e){}continue}
+ }}
+async function atExport(){const b=$('atSave');if(b.dataset.busy)return;b.dataset.busy=1;const lb=b.textContent;b.textContent='Préparation…';
+ try{const cv=await wpRender($('wp'),390,844,3,(AF.find(f=>f.id===A.bg)||AF[0]).bg);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  sheet(`<h3 class="blk" id="ph">Ton fond d'écran est prêt</h3><div class="wpbig"><img id="atImg" alt="Ton fond d'écran" style="width:min(220px,60vw);border-radius:24px;box-shadow:0 0 0 4px #40271F"></div><p class="tiny">Sur téléphone : touche « Enregistrer », puis choisis « Enregistrer l'image ». Ensuite, dans Réglages › Fond d'écran, choisis-le dans tes photos.</p><div class="prow"><button class="btn" type="button" id="atDl">Enregistrer</button><button class="btn ghost" type="button" data-act="close">Fermer</button></div>`);
+  const u=URL.createObjectURL(blob);$('atImg').src=u;$('atDl').onclick=()=>shareImg(blob,'mon-fond-ecran-her-era.png','sv','Fond d\'écran enregistré')}
+ catch(e){toast('Fond d\'écran enregistré dans ta maison. Le téléchargement n\'a pas marché, réessaie.')}
+ finally{delete b.dataset.busy;b.textContent=lb}}
 $('atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(b){A.tab=b.dataset.at;drawTray();requestAnimationFrame(fit)}});
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.da){setDA(b.dataset.da);A.bg=AF[0].id;drawTray();drawWp();return}
@@ -1695,6 +1730,89 @@ async function lDownload(){const a=lS().a,P=LPAP[lDA()],W=1240,M=140,TW=W-2*M;
  x.font="500 30px 'DM Sans'";x.fillStyle=P.i;x.fillText(lToday(),W-M,H-250);
  miLogo(x,W/2,H-120,90,'#40271F','#E0457E',P.p);
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));return shareImg(blob,'ma-lettre-her-era.png','sv','Ta lettre est enregistrée')}
+
+/* ===== Fonds d'écran dessinés (téléphone et ordinateur) ===== */
+const WPFONTS=["700 40px 'DM Sans'","60px Yellowtail","60px 'Archivo Black'","700 40px Fraunces","italic 700 40px Fraunces","600 40px Caveat"];
+async function wpFonts(){try{await Promise.all(WPFONTS.map(f=>document.fonts.load(f)))}catch(e){}}
+function wpG(x,W,H){const ph=H>W,u=ph?W/390:H/560;const g={x,W,H,u,ph,cx:W/2,cy:ph?H*.58:H*.5};
+ g.fill=c=>{x.fillStyle=c;x.fillRect(0,0,W,H)};
+ g.vstripes=(a,b,w)=>{g.fill(a);x.fillStyle=b;for(let i=0;i*w*u<W;i+=2)x.fillRect(i*w*u,0,w*u,H)};
+ g.dots=(c,r,gap,stag)=>{x.fillStyle=c;const s=gap*u;for(let j=0;j*s<H+s;j++)for(let i=-1;i*s<W+s;i++){x.beginPath();x.arc(i*s+(stag&&j%2?s/2:0),j*s,r*u,0,7);x.fill()}};
+ g.checker=(a,b,sz)=>{g.fill(a);x.fillStyle=b;const s=sz*u;for(let j=0;j*s<H;j++)for(let i=0;i*s<W;i++)if((i+j)%2)x.fillRect(i*s,j*s,s,s)};
+ g.stars=(c,n,seed)=>{x.fillStyle=c;for(let i=0;i<n;i++){const px=((i*53+seed*17)%97)/97*W,py=((i*89+seed*31)%101)/101*H,r=(i%3?1.2:2.2)*u;x.globalAlpha=.75;x.beginPath();x.arc(px,py,r,0,7);x.fill()}x.globalAlpha=1};
+ g.t=(t,font,size,col,X,Y,o={})=>{x.save();x.font=font.replace('S',(size*u)+'px');x.fillStyle=col;x.textAlign=o.al||'center';x.textBaseline='alphabetic';x.translate(X,Y);if(o.rot)x.rotate(o.rot*Math.PI/180);
+  if(o.ls&&'letterSpacing' in x)x.letterSpacing=(o.ls*u)+'px';if(o.st){x.lineJoin='round';x.lineWidth=o.st[1]*u;x.strokeStyle=o.st[0];x.strokeText(t,0,0)}x.fillText(t,0,0);x.restore()};
+ g.lines=(L,font,size,col,X,Y,lh,o)=>L.forEach((l,i)=>g.t(l,font,size,col,X,Y+i*lh*u,o));
+ g.wrap=(t,font,size,maxw)=>{x.font=font.replace('S',(size*u)+'px');return miWrap(x,t,maxw*u)};
+ g.rr=(X,Y,w,h,r,c)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();x.fillStyle=c;x.fill()};
+ g.circ=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,7);x.fill()};
+ g.logo=(X,Y,s,era,her,bg)=>miLogo(x,X,Y,s*u,era||'#40271F',her||'#E0457E',bg||'#FFF3E5');
+ g.heart=(X,Y,s,c,st)=>{x.save();x.translate(X,Y);x.scale(s*u/100,s*u/100);x.beginPath();x.moveTo(0,30);x.bezierCurveTo(-60,-10,-40,-70,0,-38);x.bezierCurveTo(40,-70,60,-10,0,30);x.closePath();x.fillStyle=c;x.fill();if(st){x.lineWidth=5;x.strokeStyle=st;x.stroke()}x.restore()};
+ g.star4=(X,Y,s,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(X,Y-s);x.quadraticCurveTo(X,Y,X+s,Y);x.quadraticCurveTo(X,Y,X,Y+s);x.quadraticCurveTo(X,Y,X-s,Y);x.quadraticCurveTo(X,Y,X,Y-s);x.fill()};
+ g.flower=(X,Y,r,c,mid)=>{for(let k=0;k<5;k++){const a=k*Math.PI*2/5;g.circ(X+Math.cos(a)*r*.9,Y+Math.sin(a)*r*.9,r*.75,c)}g.circ(X,Y,r*.55,mid)};
+ g.lemon=(X,Y,s,rot)=>{x.save();x.translate(X,Y);x.rotate(rot);x.scale(s*u/40,s*u/40);x.fillStyle='#7B8051';x.beginPath();x.ellipse(-22,-18,12,5,-.6,0,7);x.fill();x.fillStyle='#f6d36b';x.strokeStyle='#40271F';x.lineWidth=2.5;x.beginPath();x.ellipse(0,0,24,17,0,0,7);x.fill();x.stroke();x.beginPath();x.arc(25,0,3,0,7);x.fill();x.stroke();x.restore()};
+ return g}
+const SERIF="700 S Fraunces",ISERIF="italic 700 S Fraunces",SCRIPT="S Yellowtail",BLOCK="S 'Archivo Black'",SANS="700 S 'DM Sans'",HAND="600 S Caveat";
+const CH='#40271F',CR='#FFF3E5',OR='#FF773D',RB='#F5A9CE',RP='#E0457E',OL='#7B8051',GO='#c9a25a';
+const WPD={
+/* ---- Collection 2027 offerte ---- */
+f1:{n:'Logo crème',d:g=>{g.fill(CR);g.dots('#f7dbe6',3,30,1);g.logo(g.cx,g.cy+20*g.u,120);g.t('2027','600 S Caveat',40,OR,g.cx,g.cy+80*g.u)}},
+f2:{n:'Ma nouvelle ère',d:g=>{g.fill(RB);g.stars(CR,60,3);g.t('Ma nouvelle ère',SCRIPT,58,CH,g.cx,g.cy,{rot:-6});g.t('2027',BLOCK,46,OR,g.cx,g.cy+62*g.u,{st:[CR,6]})}},
+f3:{n:'Arches olive',d:g=>{g.fill(OL);const y=g.cy+10*g.u;[[150,CR],[118,RB],[86,OR],[54,OL]].forEach(([r,c])=>{g.x.fillStyle=c;g.x.beginPath();g.x.arc(g.cx,y,r*g.u,Math.PI,0);g.x.fill()});g.lines(['Doucement,','mais sûrement.'],ISERIF,30,CR,g.cx,y+56*g.u,36)}},
+f4:{n:'Je me choisis',d:g=>{g.fill(OR);g.heart(g.cx,g.cy-10*g.u,150,RB,CH);g.t('Je me choisis.',SERIF,34,CH,g.cx,g.cy+92*g.u)}},
+f5:{n:'Un pas par jour',d:g=>{g.fill(CH);const x=g.x,u=g.u;x.save();x.setLineDash([2*u,12*u]);x.lineCap='round';x.lineWidth=6*u;x.strokeStyle=CR;x.beginPath();x.moveTo(g.cx-110*u,g.cy+150*u);x.bezierCurveTo(g.cx+150*u,g.cy+90*u,g.cx-150*u,g.cy-20*u,g.cx+60*u,g.cy-90*u);x.stroke();x.restore();g.star4(g.cx+76*u,g.cy-96*u,22*u,RB);g.t('Un pas par jour.',HAND,44,CR,g.cx,g.cy+40*u,{rot:-4});g.t('2027',BLOCK,22,OR,g.cx,g.cy+78*u,{ls:6})}},
+f6:{n:'Ose',d:g=>{g.fill(RP);const x=g.x,u=g.u;[[CR,.78],[RB,.86],[OR,.93]].forEach(([c,f])=>{x.fillStyle=c;x.beginPath();x.moveTo(0,g.H*f);for(let i=0;i<=12;i++){x.quadraticCurveTo((i+.5)*g.W/12,g.H*f+(i%2?-1:1)*14*u,(i+1)*g.W/12,g.H*f)}x.lineTo(g.W,g.H);x.lineTo(0,g.H);x.fill()});g.t('Ose.',SERIF,130,CR,g.cx,g.ph?g.cy+10*u:g.cy+20*u)}},
+f7:{n:'Mots de l\'année',d:g=>{g.fill(CR);g.x.fillStyle='rgba(201,162,90,.35)';for(let i=0;i*22*g.u<g.W;i++)g.x.fillRect(i*22*g.u,0,1.2*g.u,g.H);const W=['audace','douceur','élan','confiance'],C=[CH,OR,RP,OL];W.forEach((w,i)=>g.t(w.toUpperCase(),BLOCK,40,C[i],g.cx,g.cy-60*g.u+i*52*g.u,{st:[CR,8]}))}},
+f8:{n:'Coucher de soleil',d:g=>{g.fill(CH);const x=g.x,u=g.u,y=g.cy;x.save();x.beginPath();x.arc(g.cx,y,120*u,Math.PI,0);x.closePath();x.clip();const cs=[OR,RP,RB,OR,RP];for(let i=0;i<5;i++){x.fillStyle=cs[i];x.fillRect(g.cx-130*u,y-120*u+i*24*u,260*u,24*u)}x.restore();x.fillStyle=CH;for(let i=0;i<4;i++)x.fillRect(g.cx-130*u,y-30*u+i*8*u,260*u,(2+i)*u);g.lines(['Mon année,','mes règles.'],SERIF,32,CR,g.cx,y+56*u,38)}},
+f9:{n:'Damier rose',d:g=>{g.checker(CR,RB,48);g.rr(g.cx-150*g.u,g.cy-60*g.u,300*g.u,120*g.u,60*g.u,CR);g.x.lineWidth=3*g.u;g.x.strokeStyle=CH;g.x.stroke();g.t('UNE FEMME.',BLOCK,22,CH,g.cx,g.cy-6*g.u);g.t('MILLE POSSIBILITÉS.',BLOCK,22,RP,g.cx,g.cy+26*g.u)}},
+f10:{n:'Pois chocolat',d:g=>{g.fill(CR);g.dots(CH,5,36,1);g.circ(g.cx,g.cy,96*g.u,OR);g.x.lineWidth=6*g.u;g.x.strokeStyle=CR;g.x.stroke();g.t('2027',BLOCK,54,CR,g.cx,g.cy+20*g.u)}},
+f11:{n:'Fleurs rétro',d:g=>{g.fill('#fde3ef');const P=[[.12,.1],[.85,.16],[.3,.3],[.72,.42],[.1,.6],[.9,.7],[.4,.86],[.66,.95],[.55,.05]];P.forEach(([a,b],i)=>g.flower(a*g.W,b*g.H,(i%2?16:24)*g.u,i%3?OR:RP,i%3?RB:CR));g.rr(g.cx-160*g.u,g.cy-50*g.u,320*g.u,100*g.u,24*g.u,CR);g.lines(['Je fleuris','à mon rythme.'],ISERIF,30,CH,g.cx,g.cy-6*g.u,36)}},
+f12:{n:'Tout commence',d:g=>{const gr=g.x.createLinearGradient(0,0,g.W,g.H);gr.addColorStop(0,OR);gr.addColorStop(1,RP);g.x.fillStyle=gr;g.x.fillRect(0,0,g.W,g.H);g.stars(CR,40,7);g.star4(g.cx,g.cy-30*g.u,80*g.u,CR);g.lines(['Tout commence','maintenant.'],SERIF,32,CH,g.cx,g.cy+90*g.u,38)}},
+/* ---- Fonds de la boutique à clés ---- */
+damier:{n:'Damier chocolat',d:g=>{g.checker(CR,CH,30);g.rr(g.cx-80*g.u,g.cy-46*g.u,160*g.u,92*g.u,18*g.u,CH);g.logo(g.cx,g.cy+24*g.u,64,CR,RB,CH)}},
+rayures:{n:'Rayures sucrées',d:g=>{g.vstripes(RB,OR,15);g.rr(g.cx-150*g.u,g.cy-50*g.u,300*g.u,100*g.u,50*g.u,CR);g.t('UNE FEMME.',SANS,20,CH,g.cx,g.cy-4*g.u);g.t('MILLE POSSIBILITÉS.',SANS,20,CH,g.cx,g.cy+24*g.u)}},
+nuit:{n:'Ma nouvelle ère',d:g=>{g.fill(CH);g.stars(CR,70,1);const mx=g.ph?g.W*.73:g.W*.8,my=g.ph?g.H*.2:g.H*.22;g.circ(mx,my,34*g.u,RB);g.circ(mx+12*g.u,my-10*g.u,31*g.u,CH);g.t('2027',SCRIPT,72,RB,g.cx,g.cy);g.t("C'EST MON ÈRE",BLOCK,24,CR,g.cx,g.cy+44*g.u,{ls:2})}},
+pois:{n:'Pois & soleil',d:g=>{g.fill(CR);g.dots(RB,7,36,1);g.circ(g.cx,g.cy,90*g.u,OR);g.t('ÉCRIS',BLOCK,26,CH,g.cx,g.cy-4*g.u);g.t('TA SUITE',BLOCK,26,CH,g.cx,g.cy+28*g.u)}},
+/* ---- Collection Dolce Vita (premium) ---- */
+d1:{n:'Citrons',d:g=>{g.fill(CR);for(let j=0;j*70*g.u<g.H+70*g.u;j++)for(let i=0;i*80*g.u<g.W+80*g.u;i++)g.lemon(i*80*g.u+(j%2?40*g.u:0),j*70*g.u,14,(i+j)%3-1);g.rr(g.cx-140*g.u,g.cy-50*g.u,280*g.u,100*g.u,50*g.u,CR);g.t('Dolce Vita',SCRIPT,56,OR,g.cx,g.cy+18*g.u)}},
+d2:{n:'Rayures d\'été',d:g=>{g.vstripes('#FFFFFF',OR,32);g.circ(g.cx,g.cy,110*g.u,'#FFFFFF');g.x.lineWidth=5*g.u;g.x.strokeStyle=CH;g.x.stroke();g.t('la dolce',SCRIPT,44,OR,g.cx,g.cy-6*g.u);g.t('VITA 2027',BLOCK,26,CH,g.cx,g.cy+34*g.u)}},
+d3:{n:'Ciao 2027',d:g=>{g.fill('#a9c4d6');const x=g.x,u=g.u;g.circ(g.cx,g.cy-70*u,60*u,'#f6d36b');[['#FFFFFF',.68],['#7fa6c0',.76],['#FFFFFF',.84],['#5f8aa8',.9]].forEach(([c,f])=>{x.fillStyle=c;x.beginPath();x.moveTo(0,g.H*f);for(let i=0;i<=10;i++)x.quadraticCurveTo((i+.5)*g.W/10,g.H*f-12*u,(i+1)*g.W/10,g.H*f);x.lineTo(g.W,g.H);x.lineTo(0,g.H);x.fill()});g.t('Ciao, 2027',SCRIPT,64,CH,g.cx,g.cy+40*u,{st:[CR,8]})}}};
+const KGAL={wpdolce:()=>wpGallery('dolce','Collection Dolce Vita','Tes fonds d\'écran premium. Touche un fond pour l\'enregistrer.')};
+const WPSET={'2027':['f1','f2','f3','f4','f5','f6','f7','f8','f9','f10','f11','f12'],dolce:['d1','d2','d3']};
+async function wpCanvas(id,fmt,scale){await wpFonts();const [W,H]=fmt==='pc'?[2560,1440]:fmt==='thumb'?[180,390]:[1170,2532];const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');WPD[id].d(wpG(x,W,H));return cv}
+const WPTH={};async function wpThumb(id){if(!WPTH[id])WPTH[id]=(await wpCanvas(id,'thumb')).toDataURL('image/png');return WPTH[id]}
+async function wpGallery(set,title,sub){const ids=WPSET[set];
+ sheet(`<h3 class="blk" id="ph">${esc(title)}</h3><p class="sub">${esc(sub)}</p><div class="wpg" style="padding:0 0 12px">${ids.map(k=>`<button type="button" class="wpc" data-wpo="${k}"><img data-wpt="${k}" alt="${esc(WPD[k].n)}"><span><b>${esc(WPD[k].n)}</b></span></button>`).join('')}</div><div class="prow"><button class="btn ghost" type="button" data-act="close">Fermer</button></div>`);
+ for(const k of ids){const im=$('panel').querySelector(`[data-wpt="${k}"]`);if(!im)return;im.src=await wpThumb(k)}}
+async function wpOpen(id,fmt){fmt=fmt||'tel';const cv=await wpCanvas(id,fmt);
+ sheet(`<h3 class="blk" id="ph">${esc(WPD[id].n)}</h3><div class="mop" style="justify-content:center;margin:0 0 10px"><button type="button" data-wpf="tel" data-wpid="${id}" aria-pressed="${fmt==='tel'}">Téléphone</button><button type="button" data-wpf="pc" data-wpid="${id}" aria-pressed="${fmt==='pc'}">Ordinateur</button></div><div class="wpbig"><img id="wpImg" alt="${esc(WPD[id].n)}" style="width:${fmt==='pc'?'100%':'min(220px,60vw)'};border-radius:${fmt==='pc'?'10px':'24px'};box-shadow:0 0 0 4px #40271F"></div><p class="tiny">${fmt==='pc'?'Format 2560 × 1440, pour ton écran d\'ordinateur.':'Format haute définition pour ton téléphone. Ensuite : Réglages › Fond d\'écran, et choisis-le dans tes photos.'}</p><div class="prow"><button class="btn" type="button" id="wpDl">Enregistrer</button><button class="btn ghost" type="button" data-act="close">Fermer</button></div>`);
+ $('wpImg').src=cv.toDataURL('image/jpeg',.85);$('wpDl').onclick=async()=>{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));shareImg(blob,`fond-ecran-her-era-${id}-${fmt==='pc'?'ordinateur':'telephone'}.png`,'sv','Fond d\'écran enregistré')}}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-wpo]');if(o){wpOpen(o.dataset.wpo);return}const f=e.target.closest('[data-wpf]');if(f)wpOpen(f.dataset.wpid,f.dataset.wpf)});
+
+/* ===== Cartes d'affirmations ===== */
+const AFF=["Je suis à la bonne place, au bon moment.","Je mérite ce que je construis.","Chaque petit pas compte.","J'ai le droit de prendre ma place.","Mon rythme est le bon.","Je crois en mes idées.","Je m'autorise à réussir.","Je suis capable d'apprendre tout ce dont j'ai besoin.","Ma valeur ne dépend pas de ma productivité.","Je choisis la douceur avec moi-même.","L'argent peut venir à moi avec facilité.","Je transforme mes envies en actions.","J'ose demander ce que je veux.","Mes rêves méritent du temps.","Je n'ai pas besoin d'être parfaite pour commencer.","Je suis fière du chemin parcouru.","Je protège mon énergie.","Je peux ralentir sans abandonner.","Je suis l'héroïne de mon histoire.","Ce que je sème aujourd'hui fleurira demain.","Je fais confiance à mon intuition.","Je m'ouvre aux belles opportunités.","J'ai déjà traversé plus difficile.","Mon indépendance se construit chaque jour.","Je célèbre mes petites victoires.","Je dis oui à moi-même.","Je mérite le repos autant que le succès.","Je crée la vie qui me ressemble.","Une femme. Mille possibilités.","2027 est mon ère."];
+const AFST={retro:'Rétro',glam:'Glam',mini:'Minimaliste'};
+let AFS={i:Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5)%30,st:'retro',fmt:'carte'};
+async function affCanvas(i,st,fmt){await wpFonts();const [W,H]=fmt==='tel'?[1170,2532]:fmt==='thumb'?[216,270]:[1080,1350];const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const g=wpG(x,W,H);const u=W/390,cx=W/2,cy=fmt==='tel'?H*.58:H*.5,t=AFF[i],num=String(i+1).padStart(2,'0');
+ if(st==='retro'){g.fill(CR);x.save();x.translate(cx,cy);for(let k=0;k<24;k++){x.rotate(Math.PI/12);x.fillStyle=k%2?'#fde3ef':CR;x.beginPath();x.moveTo(0,0);x.lineTo(-40*u,-900*u);x.lineTo(40*u,-900*u);x.fill()}x.restore();
+  g.rr(cx-160*u,cy-150*u,320*u,300*u,26*u,CR);x.lineWidth=4*u;x.strokeStyle=CH;x.stroke();g.rr(cx-150*u,cy-140*u,300*u,280*u,20*u,'rgba(0,0,0,0)');x.lineWidth=1.5*u;x.strokeStyle=OR;x.stroke();
+  g.t('N° '+num,BLOCK,14,OR,cx,cy-104*u,{ls:3});const L=g.wrap(t,SERIF,27,250);const y0=cy-(L.length-1)*17*u+12*u;g.lines(L,SERIF,27,CH,cx,y0,34);g.logo(cx,cy+122*u,34,CH,RP,CR)}
+ else if(st==='glam'){const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,RB);gr.addColorStop(1,'#fde3ef');x.fillStyle=gr;x.fillRect(0,0,W,H);g.stars('#FFFFFF',50,i+2);
+  [[.18,.2,16],[.82,.28,11],[.2,.8,12],[.84,.76,18]].forEach(([a,b,s])=>g.star4(a*W,(fmt==='tel'?.35+b*.5:b)*H,s*u,'#FFFFFF'));
+  g.t('affirmation du jour',SCRIPT,30,RP,cx,cy-110*u,{rot:-4});const L=g.wrap(t,ISERIF,30,280);const y0=cy-(L.length-1)*19*u+10*u;g.lines(L,ISERIF,30,CH,cx,y0,38);g.heart(cx,cy+100*u,26,RP);g.logo(cx,cy+170*u,32,CH,RP,'#fde3ef')}
+ else{g.fill('#FFFFFF');x.fillStyle=CH;x.fillRect(cx-20*u,cy-120*u,40*u,3*u);const L=g.wrap(t.toUpperCase(),BLOCK,22,290);const y0=cy-(L.length-1)*15*u+8*u;g.lines(L,BLOCK,22,CH,cx,y0,30,{ls:1});x.fillStyle=OR;x.beginPath();x.arc(cx,cy+100*u,5*u,0,7);x.fill();g.t('her-era.fr',SANS,12,'#8a6f64',cx,(fmt==='tel'?H-260:H-60)*1,{ls:2})}
+ return cv}
+async function affGallery(i,st,fmt){if(i!=null)AFS.i=i;if(st)AFS.st=st;if(fmt)AFS.fmt=fmt;const {i:I,st:ST,fmt:F}=AFS;
+ sheet(`<h3 class="blk" id="ph">Affirmations</h3><p class="sub">30 cartes en 3 styles. Garde celle qui te parle aujourd'hui.</p>
+ <div class="mop" style="justify-content:center;margin:0 0 8px">${Object.entries(AFST).map(([k,n])=>`<button type="button" data-afs="${k}" aria-pressed="${k===ST}">${n}</button>`).join('')}</div>
+ <div class="afnav"><button type="button" data-afi="${(I+29)%30}" aria-label="Carte précédente">←</button><div class="wpbig" style="margin:0"><img id="afImg" alt="${esc(AFF[I])}" style="width:${F==='tel'?'min(190px,50vw)':'min(260px,66vw)'};border-radius:${F==='tel'?'22px':'12px'};box-shadow:0 0 0 3px #40271F"></div><button type="button" data-afi="${(I+1)%30}" aria-label="Carte suivante">→</button></div>
+ <p class="tiny" style="text-align:center">Carte ${I+1} sur 30 · <button type="button" class="lnk" data-afi="${Math.floor(Math.random()*30)}">Une au hasard</button></p>
+ <div class="mop" style="justify-content:center;margin:0 0 8px"><button type="button" data-aff2="carte" aria-pressed="${F==='carte'}">Carte à partager</button><button type="button" data-aff2="tel" aria-pressed="${F==='tel'}">Fond d'écran</button></div>
+ <div class="prow"><button class="btn" type="button" id="afDl">Enregistrer</button><button class="btn ghost" type="button" data-act="close">Fermer</button></div>`);
+ const cv=await affCanvas(I,ST,F);const im=$('afImg');if(im)im.src=cv.toDataURL('image/jpeg',.88);
+ $('afDl').onclick=async()=>{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));shareImg(blob,`affirmation-her-era-${I+1}-${ST}${F==='tel'?'-fond-ecran':''}.png`,'sv','Affirmation enregistrée')}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-afi]');if(a){affGallery(+a.dataset.afi);return}const s2=e.target.closest('[data-afs]');if(s2){affGallery(null,s2.dataset.afs);return}const f=e.target.closest('[data-aff2]');if(f)affGallery(null,null,f.dataset.aff2)});
 
 /* ===== Enregistrer / partager une image ===== */
 async function shareImg(blob,name,kind,okMsg){
